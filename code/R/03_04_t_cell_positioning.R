@@ -51,7 +51,7 @@ source(file.path(PROJECT_DIR, "code", "R", "00_utils.R"))
 TCELL_ASSIGN_CSV       <- file.path(TCELL_DIR, "tcell_cluster_assignments.csv")   # from 03_01
 TUMOR_CORE_DIR         <- file.path(PROJECT_DIR, "output", "R", "19_tumor_core_domain",
                                     "diffusion_filled")                            # from 19_01
-TCELL_CLUSTER_COL      <- "tcell_clust_res.0.4"
+TCELL_CLUSTER_COL      <- "tcell_clust_res.0.5"
 TCELL_EXCLUDE_CLUSTERS <- character(0)   # e.g. "C0" to drop a contaminated cluster
 TARGET_CELLTYPE        <- "Tumor"
 ZONE_CORE              <- "Tumor Core"

@@ -27,7 +27,7 @@ source(file.path(PROJECT_DIR, "code", "R", "00_color_palette.R"))
 # Parameters
 # =============================================================================
 TCELL_ASSIGN_CSV  <- file.path(TCELL_DIR, "tcell_cluster_assignments.csv")  # from 03_01
-TCELL_CLUSTER_COL <- "tcell_clust_res.0.4"
+TCELL_CLUSTER_COL <- "tcell_clust_res.0.5"
 TCELL_TYPE        <- "CD8+ T"
 
 # =============================================================================

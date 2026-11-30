@@ -28,7 +28,7 @@ source(file.path(PROJECT_DIR, "code", "R", "00_color_palette.R"))
 # Parameters
 # =============================================================================
 TCELL_RDS              <- file.path(TCELL_DIR, "DKO_CD8T_clusters.rds")  # from 03_01
-TCELL_CLUSTER_COL      <- "tcell_clust_res.0.4"
+TCELL_CLUSTER_COL      <- "tcell_clust_res.0.5"
 TCELL_EXCLUDE_CLUSTERS <- character(0)   # e.g. "C0" to drop a contaminated cluster
 
 # =============================================================================

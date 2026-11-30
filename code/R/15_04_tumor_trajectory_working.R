@@ -176,7 +176,7 @@ SVG_GENES         <- NULL
 # residuals, not the 7 mice) — treat them as exploratory rankings. pseudobulk_fs is
 # the defensible shape test; p_level (level offset) is the trustworthy
 # between-mouse level test in all specs.
-GAM_MODELS <- c("pseudobulk", "pseudobulk_fs", "pseudobulk_rs", "pseudobulk_nb", "pseudobulk_nb_fs")
+GAM_MODELS <- c("pseudobulk_nb")
 # Specs fitted on the sample x bin PSEUDOBULK data (vs the single-cell "fs"/"ranef").
 # Used throughout to decide pseudobulk-data build + axis labels.
 PSEUDOBULK_MODELS <- c("pseudobulk", "pseudobulk_fs", "pseudobulk_rs", "pseudobulk_nb", "pseudobulk_nb_fs")
@@ -240,8 +240,8 @@ PLOT_INDIVIDUAL_GAMS <- PSEUDOBULK_MODELS
 SIG_FDR              <- 0.1
 HEATMAP_ROW_ORDER    <- "cluster"  # "cluster" (hclust on fitted curves) | "shape" (by p_shape)
 
-# Restricted to CD8+ T cells for now (was IMMUNE_CELLTYPES_DE).
-CELLTYPES_TRAJECTORY <- c("CD8+ T")
+# CD8+ T cells and Cxcl16+ macrophages.
+CELLTYPES_TRAJECTORY <- c("CD8+ T", "Macrophage (Cxcl16+)")
 
 # --- Quality control ---------------------------------------------------------
 # Drop low-quality cells from the *expression trajectory* (same thresholds as
@@ -818,6 +818,11 @@ ggsave(file.path(OUTPUT_DIR, "spatial_tumor_score_field.pdf"),
        p_field, width = 4 * length(sample_ids), height = 5)
 ggsave(file.path(OUTPUT_DIR, "spatial_tumor_score_field.png"),
        p_field, width = 4 * length(sample_ids), height = 5, dpi = 300)
+# Data behind the score-field plot (all cells, same coordinates and score), so
+# figure scripts can redraw it. sample is kept for the per-sample panels.
+write.csv(data.frame(cell_id = colnames(seu), sample = as.character(samples),
+                     x = all_coords[, 1], y = all_coords[, 2], tumor_score = tumor_score),
+          file.path(OUTPUT_DIR, "spatial_tumor_score_field_data.csv"), row.names = FALSE)
 
 df_hist <- data.frame(score = tumor_score[!is.na(tumor_score)],
                       sample = samples[!is.na(tumor_score)])
@@ -1262,6 +1267,39 @@ for (ct in CELLTYPES_TRAJECTORY) {
                     ifelse(sig$fdr_shape < SIG_FDR, "shape", "level"))
         cat_cols <- c(shape = "#D55E00", level = "#0072B2", both = "#009E73")
         col_fun  <- colorRamp2(c(-2, -1, 0, 1, 2), viridis::inferno(5))
+
+        # Save the exact data behind both heatmap PDFs so figure scripts can redraw
+        # them. heatmap_row = top-to-bottom display order (dendrogram order for
+        # "cluster"). fit = population GAM curve on the link scale (log E[count] at
+        # mean library size for NB specs); z = the plotted shared per-gene z-score.
+        # The .rds keeps the matrices + dendrogram for an identical redraw.
+        row_order <- if (HEATMAP_ROW_ORDER == "cluster") order.dendrogram(cluster_rows_arg)
+                     else seq_len(nrow(z_wt))
+        score_grid <- sort(fit_curves[[genes_keep[1]]]$score[
+                        fit_curves[[genes_keep[1]]]$condition == REFERENCE_CONDITION])
+        sig_info <- data.frame(gene = rownames(z_wt), category = category,
+                               sig[, c("p_shape", "p_level", "fdr_shape", "fdr_level")],
+                               heatmap_row = match(seq_len(nrow(z_wt)), row_order))
+        hm_long <- bind_rows(lapply(c(REFERENCE_CONDITION, TEST_CONDITION), function(cond) {
+          fm <- if (cond == REFERENCE_CONDITION) mat_wt else mat_dko
+          zm <- if (cond == REFERENCE_CONDITION) z_wt  else z_dko
+          data.frame(gene = rep(rownames(zm), times = ng), condition = cond,
+                     grid_index = rep(seq_len(ng), each = nrow(zm)),
+                     score = rep(score_grid, each = nrow(zm)),
+                     fit = as.vector(fm[rownames(zm), ]), z = as.vector(zm))
+        }))
+        hm_long <- merge(sig_info, hm_long, by = "gene")
+        hm_long <- hm_long[order(hm_long$heatmap_row, hm_long$condition != REFERENCE_CONDITION,
+                                 hm_long$grid_index), ]
+        write.csv(hm_long, file.path(ct_dir, sprintf("trajectory_heatmap_data_%s.csv", model)),
+                  row.names = FALSE)
+        saveRDS(list(z_wt = z_wt, z_dko = z_dko, fit_wt = mat_wt[rownames(z_wt), ],
+                     fit_dko = mat_dko[rownames(z_wt), ], score = score_grid,
+                     sig = sig_info, row_order = row_order,
+                     dendrogram = if (HEATMAP_ROW_ORDER == "cluster") cluster_rows_arg else NULL,
+                     col_breaks = c(-2, -1, 0, 1, 2), cat_cols = cat_cols,
+                     sig_fdr = SIG_FDR, model = model, celltype = ct),
+                file.path(ct_dir, sprintf("trajectory_heatmap_data_%s.rds", model)))
 
         # Display -log10 FDR, capped at 10 so a single near-zero p (e.g. Bcl2)
         # does not flatten every other bar. Exact values are in the CSV.
