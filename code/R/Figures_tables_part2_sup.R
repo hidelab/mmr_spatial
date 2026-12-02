@@ -7,47 +7,46 @@
 # tables keep "WT". Spatial domains are shown as Tumor Core, Immune Shell, Distal
 # Stroma and Normal Mammary (disp_domain(); DOMAIN_NAMES in the data and outputs).
 #
-# Figure Sa is prepared separately (not made here); lettering starts at Sb.
 # All composition panels show percentages (0-100), not proportions.
 #
+# Figure Sa: spatial maps of Tier1 cell types for every sample (formerly Figure
+#   7a), in Figure 7c's layout: WT row, DKO row, samples within a row by number of
+#   Tier1 "Tumor" cells (most first), one common square window so the single scale
+#   bar applies to every panel. Saved with a white and with a black background.
 # Figure Sb: Tier1 cell-type percentages per sample (stacked bar), as 01_01's
 #   celltype_proportions_per_sample; samples in SAMPLE_COLORS order, total cells (thousands)
-#   per sample above each bar.
-# Figure Sc: non-immune (epithelial and stromal) cell-type percentages per
-#   sample, DKO vs WT (re-styled from 11_01's epi_fib_proportions_boxplot.pdf),
-#   y axis in % of non-immune cells, as Figure 7b. Brackets mark groups with a
-#   Dirichlet-regression FDR-adjusted P below DIR_SIG_ALPHA (none here);
-#   statistics read from 11_01's outputs, not recomputed.
-# Figures Sd1-Sd4: per-sample colocalization of CD8+ T C0-C3 with tumor cells
+#   per sample above each bar. (The non-immune percentages, formerly Sc, are
+#   Figure 7b in part 1.)
+# Figures Sc1-Sc4: per-sample colocalization of CD8+ T C0-C3 with tumor cells
 #   (re-styled from 20_01's focal_vs_random_per_sample), one panel per subtype
-#   (Sd1 C0 ... Sd4 C3), all on one y range.
+#   (Sc1 C0 ... Sc4 C3), all on one y range.
 #   y = sample-specific colocalization, log2(observed / expected fraction of the
 #   subtype's graph links that reach tumor cells), expected from random non-tumor
-#   cells of the same section, as in Figures 7e-h; above 0 = closer to tumor
+#   cells of the same section, as in Figure 7f; above 0 = closer to tumor
 #   than random cells, below 0 = farther. Grey bar = 95% range of the random-cell
 #   null; stars = two-sided permutation P, FDR-adjusted across the samples of each
 #   subtype (2,000 permutations, so the smallest two-sided P is ~1 x 10^-3).
 #   Values read from 20_01's outputs, not recomputed.
-# Figure Se: distribution of each Tier1 cell type across the merged spatial
+# Figure Sd: distribution of each Tier1 cell type across the merged spatial
 #   domains, WT and DKO separately (as 02_03's
 #   heatmap_celltype_distribution_across_domains_{WT,DKO}): each column (cell
 #   type) sums to 100% within a condition; tiles labelled in %. Cell types in
 #   TIER1_ORDER rather than 02_03's clustered order.
-# Figure Se2: as Se, one heatmap per sample (samples in SAMPLE_COLORS order).
-# Figure Sf: spatial-domain percentages per sample (% of all cells), DKO vs WT
-#   (re-styled from 11_01's domain_proportions_boxplot.pdf), as Sc; brackets =
-#   Dirichlet-regression FDR-adjusted P below DIR_SIG_ALPHA; statistics read from
-#   11_01's outputs. (The CD8+ T C1 / C2 DEG volcanoes, formerly 7d/7e and then
-#   Sf, were dropped.)
-# Figure Sg: pathways up in DKO in the Tumor Core, grouped into the three 12_*
+# Figure Sd2: as Sd, one heatmap per sample (samples in SAMPLE_COLORS order).
+# Figure Se: spatial-domain percentages per sample (% of all cells), DKO vs WT
+#   (re-styled from 11_01's domain_proportions_boxplot.pdf), as Figure 7b;
+#   brackets = Dirichlet-regression FDR-adjusted P below DIR_SIG_ALPHA;
+#   statistics read from 11_01's outputs.
+# Figure Sf: pathways up in DKO in the Tumor Core, grouped into the three 12_*
 #   pathway modules with >= 3 such pathways (re-styled from 12's
-#   "Tumor Core_module_up_pathways_barplot"; formerly Figure 7n); each block has
+#   "Tumor Core_module_up_pathways_barplot"); each block has
 #   a bold group title above the module's common genes. Values read from 12's
 #   outputs.
-# Figure Sh: tumor proximity score (15_04's heat-diffusion local tumor fraction) of every cell, one
-#   map per sample in the Figure 7a layout (sgNT row, DKO row, common square
-#   window, scale bar); re-styled from 15_04's spatial_tumor_score_field.
-# Figure Si: CD8+ T genes whose expression along tumor proximity differs between
+# Figure Sg: tumor proximity score (15_04's heat-diffusion local tumor fraction) of every cell, one
+#   map per sample in a 2 x 4 layout (sgNT row, DKO row in WT_SAMPLES /
+#   DKO_SAMPLES order, common square window, scale bar); re-styled from 15_04's
+#   spatial_tumor_score_field.
+# Figure Sh: CD8+ T genes whose expression along tumor proximity differs between
 #   DKO and WT (15_04 pseudobulk NB-GAM, BH-FDR < 0.1 on trajectory shape or
 #   level; re-styled from 15_04's trajectory_heatmap_significant_pseudobulk_nb_clean).
 #   Rows = population GAM curves, z-scored per gene across sgNT and DKO together;
@@ -56,38 +55,41 @@
 #   "Other"), within a category from most up to most down in DKO. Values read
 #   from 15_04's trajectory_heatmap_data_pseudobulk_nb.rds.
 # Compiled supplementary figure (FigureS_compiled): the panels above on one page,
-#   redrawn into fixed boxes: a (empty, added by hand) | b | c; d (Sd1-Sd4 in one
-#   row); e (Se, shortened); f, g, h (Sh) stacked | i (Si), f + g + h as tall as i.
-#   Se2 is not included. Letters a-i match the panel file names.
+#   redrawn into fixed boxes: a (Sa, black) | b; c (Sc1-Sc4 in one row); d (Sd,
+#   shortened); e, f, g (Sg) stacked | h (Sh), e + f + g as tall as h. Sd2 is
+#   not included. Letters a-h match the panel file names.
+# Object names in the code (FSD_*, se_*, p_sf, sh, FSI_*, ...) keep the panel
+# letters of the earlier layout (Sd -> Sc, Se -> Sd, Sf -> Se, Sg -> Sf,
+# Sh -> Sg, Si -> Sh); file and table names use the current letters.
 #
 # Input:  output/R/DKO_banksy_merged.rds (Tier1_celltype, sample, condition,
-#         banksy_domain_name; metadata only)
-#         output/R/11_spatial_dirichlet/{epi_fib,domain}_proportions_per_sample.csv
-#         output/R/11_spatial_dirichlet/dirichlet_DKOvsWT_{epi_fib,domains}.csv
+#         banksy_domain_name, "spatial" reduction in µm)
+#         output/R/11_spatial_dirichlet/domain_proportions_per_sample.csv
+#         output/R/11_spatial_dirichlet/dirichlet_DKOvsWT_domains.csv
 #         output/R/20_cell_cell_colocalization/CD8T_C{0-3}/focal_vs_random_per_sample.csv
 #         output/R/12_DE_pathways/Tumor Core/Tumor Core_{diffPathways,pathway_modules,
 #           module_summary}.csv
 #         output/R/15_tumor_trajectory_working/CD8pos_T/trajectory_heatmap_data_pseudobulk_nb.rds
 #         output/R/15_tumor_trajectory_working/spatial_tumor_score_field_data.csv
-# Output: output/figures/FigureSb_celltype_percentages_per_sample.{pdf,png}
-#         output/figures/FigureSc_nonimmune_percentages.{pdf,png}
-#         output/figures/FigureSd{1-4}_CD8T_C{0-3}_tumor_colocalization.{pdf,png}
-#         output/figures/FigureSe_celltype_distribution_across_domains.{pdf,png}
-#         output/figures/FigureSe2_celltype_distribution_across_domains_per_sample.{pdf,png}
-#         output/figures/FigureSf_domain_percentages.{pdf,png}
-#         output/figures/FigureSg_tumor_core_pathway_modules.{pdf,png}
-#         output/figures/FigureSh_tumor_proximity_score_maps.{pdf,png}
-#         output/figures/FigureSi_CD8T_tumor_proximity_trajectories.{pdf,png}
+# Output: output/figures/FigureSa_spatial_celltypes_{white,black}.{pdf,png}
+#         output/figures/FigureSb_celltype_percentages_per_sample.{pdf,png}
+#         output/figures/FigureSc{1-4}_CD8T_C{0-3}_tumor_colocalization.{pdf,png}
+#         output/figures/FigureSd_celltype_distribution_across_domains.{pdf,png}
+#         output/figures/FigureSd2_celltype_distribution_across_domains_per_sample.{pdf,png}
+#         output/figures/FigureSe_domain_percentages.{pdf,png}
+#         output/figures/FigureSf_tumor_core_pathway_modules.{pdf,png}
+#         output/figures/FigureSg_tumor_proximity_score_maps.{pdf,png}
+#         output/figures/FigureSh_CD8T_tumor_proximity_trajectories.{pdf,png}
 #         output/figures/FigureS_compiled.{pdf,png}
+#         output/tables/TableSa_spatial_celltypes_cells.csv
 #         output/tables/TableSb_celltype_percentages_per_sample.csv
-#         output/tables/TableSc_nonimmune_percentages_dirichlet.csv
-#         output/tables/TableSd_CD8T_tumor_colocalization_per_sample.csv
-#         output/tables/TableSe_celltype_distribution_across_domains.csv
-#         output/tables/TableSe2_celltype_distribution_across_domains_per_sample.csv
-#         output/tables/TableSf_domain_percentages_dirichlet.csv
-#         output/tables/TableSg_tumor_core_pathways.csv
-#         output/tables/TableSh_tumor_proximity_score_cells.csv
-#         output/tables/TableSi_CD8T_tumor_proximity_trajectories.csv
+#         output/tables/TableSc_CD8T_tumor_colocalization_per_sample.csv
+#         output/tables/TableSd_celltype_distribution_across_domains.csv
+#         output/tables/TableSd2_celltype_distribution_across_domains_per_sample.csv
+#         output/tables/TableSe_domain_percentages_dirichlet.csv
+#         output/tables/TableSf_tumor_core_pathways.csv
+#         output/tables/TableSg_tumor_proximity_score_cells.csv
+#         output/tables/TableSh_CD8T_tumor_proximity_trajectories.csv
 
 library(Seurat)
 library(ggplot2)
@@ -150,13 +152,120 @@ meta <- data.frame(
   sample    = factor(as.character(seu$sample), levels = names(SAMPLE_COLORS)),
   condition = factor(as.character(seu$condition), levels = c(REFERENCE_CONDITION, TEST_CONDITION)),
   celltype  = factor(as.character(seu$Tier1_celltype), levels = TIER1_ORDER),
-  domain    = factor(as.character(seu$banksy_domain_name), levels = DOMAIN_ORDER)
+  domain    = factor(as.character(seu$banksy_domain_name), levels = DOMAIN_ORDER),
+  x         = Embeddings(seu, "spatial")[, 1],   # µm (Figure Sa)
+  y         = Embeddings(seu, "spatial")[, 2]
 )
 stopifnot(!anyNA(meta))
 rm(seu); invisible(gc())
 
 # ==============================================================================
-# 2. Figure Sb — cell-type percentages per sample
+# 2. Figure Sa — spatial cell-type maps (formerly Figure 7a)
+# ==============================================================================
+# Same layout as Figure 7c in part 1: WT row, DKO row, samples within a row by
+# number of Tier1 "Tumor" cells (most first); every tissue centred on its bounding
+# box in one common square window, so the single scale bar (in the first empty
+# slot) applies to every panel.
+FSA_NCOL        <- 4      # panels per row (max samples per condition)
+FSA_MAPS_W      <- 3.6    # in, 2 x 4 grid of maps
+FSA_LEGEND_W    <- 1.05   # in, legend column right of the maps
+FSA_WIDTH       <- FSA_MAPS_W + FSA_LEGEND_W
+FSA_PTSIZE      <- 1.6    # scattermore point size (pixels at FIG_DPI)
+FSA_SCALEBAR_UM <- 500
+FSA_PAD         <- 1.03   # margin around the largest tissue
+
+sa <- meta[, c("sample", "condition", "celltype", "x", "y")]
+sa$cell_id <- rownames(meta)
+tumor_n <- tapply(sa$celltype == "Tumor", as.character(sa$sample), sum)
+sa_order <- lapply(c(REFERENCE_CONDITION, TEST_CONDITION), function(cond) {
+  s <- unique(as.character(sa$sample[sa$condition == cond]))
+  s[order(-tumor_n[s])]
+})
+stopifnot(all(lengths(sa_order) <= FSA_NCOL), sum(FSA_NCOL - lengths(sa_order)) >= 1)
+sa_slots <- unlist(lapply(sa_order, function(s) c(s, rep(NA, FSA_NCOL - length(s)))))
+for (s in unique(sa$sample)) {
+  i <- sa$sample == s
+  sa$x[i] <- sa$x[i] - mean(range(sa$x[i]))
+  sa$y[i] <- sa$y[i] - mean(range(sa$y[i]))
+}
+sa_half <- FSA_PAD * max(abs(c(sa$x, sa$y)))
+sa_lims <- c(-sa_half, sa_half)
+sa_panel_in <- FSA_MAPS_W / FSA_NCOL
+sa_px <- round(sa_panel_in * FIG_DPI)
+FSA_HEIGHT <- 2 * (sa_panel_in + 0.13)   # two rows of square panels + titles
+set.seed(SEED)
+sa <- sa[sample(nrow(sa)), ]             # shuffled draw order: no cell type always hidden
+sa_colors <- TIER1_COLORS[TIER1_ORDER]
+
+# One sample panel (NA = empty slot)
+fsa_panel <- function(s, style, scale_bar = FALSE) {
+  d <- if (is.na(s)) sa[0, ] else sa[sa$sample == s, ]
+  p <- ggplot(d, aes(x, y)) +
+    scattermore::geom_scattermore(aes(colour = celltype), pointsize = FSA_PTSIZE,
+                                  pixels = c(sa_px, sa_px), interpolate = FALSE) +
+    # Invisible layer that carries the legend (scattermore draws no keys)
+    geom_point(data = data.frame(x = NA_real_, y = NA_real_,
+                                 celltype = factor(names(sa_colors), levels = names(sa_colors))),
+               aes(colour = celltype), na.rm = TRUE) +
+    scale_colour_manual(values = sa_colors, limits = names(sa_colors), drop = FALSE,
+                        name = "Cell type") +
+    coord_fixed(xlim = sa_lims, ylim = sa_lims, expand = FALSE) +
+    labs(title = if (is.na(s)) " " else disp(s)) +
+    theme_void(base_family = FIG_FONT) +
+    theme(plot.title = element_text(size = FIG_TITLE_PT, colour = style$fg, hjust = 0.5,
+                                    margin = margin(b = 2)),
+          plot.background = element_rect(fill = style$bg, colour = NA),
+          panel.background = element_rect(fill = style$bg, colour = NA),
+          plot.margin = margin(1, 1, 1, 1))
+  if (scale_bar)
+    p <- p +
+      annotate("segment", x = -FSA_SCALEBAR_UM / 2, xend = FSA_SCALEBAR_UM / 2, y = 0, yend = 0,
+               colour = style$fg, linewidth = 0.5, lineend = "butt") +
+      annotate("text", x = 0, y = 0.07 * diff(sa_lims), label = paste0(FSA_SCALEBAR_UM, " µm"),
+               hjust = 0.5, vjust = 0, size = FIG_TEXT_PT / .pt, colour = style$fg, family = FIG_FONT)
+  p
+}
+fsa_figure <- function(style) {
+  sb_slot <- which(is.na(sa_slots))[1]
+  maps <- wrap_plots(lapply(seq_along(sa_slots), function(k)
+    fsa_panel(sa_slots[k], style, scale_bar = isTRUE(k == sb_slot))), ncol = FSA_NCOL)
+  (maps | guide_area()) + plot_layout(guides = "collect", widths = c(FSA_MAPS_W, FSA_LEGEND_W)) &
+    guides(colour = guide_legend(ncol = 1, override.aes = list(size = 1.8))) &
+    theme(legend.position = "right",
+          legend.title = element_text(size = FIG_TITLE_PT, colour = style$fg, family = FIG_FONT),
+          legend.title.position = "top",
+          legend.text = element_text(size = FIG_TEXT_PT, colour = style$fg, family = FIG_FONT,
+                                     margin = margin(l = 1)),
+          legend.key.size = unit(7, "pt"),
+          legend.key.spacing.y = unit(0, "pt"),
+          legend.background = element_rect(fill = style$bg, colour = NA),
+          legend.key = element_rect(fill = style$bg, colour = NA),
+          legend.margin = margin(0, 0, 0, 0),
+          plot.background = element_rect(fill = style$bg, colour = NA))
+}
+for (bg in names(BG_THEMES))
+  save_pdf_png(fsa_figure(BG_THEMES[[bg]]), file.path(FIG_DIR, paste0("FigureSa_spatial_celltypes_", bg)),
+               width = FSA_WIDTH, height = FSA_HEIGHT)
+cat(sprintf("Figure Sa: %.2f x %.2f in; order %s\n", FSA_WIDTH, FSA_HEIGHT,
+            paste(na.omit(sa_slots), collapse = ", ")))
+
+# Table Sa: one row per cell, everything needed to redraw Figure Sa.
+#   x_um, y_um   coordinates as plotted (µm, centred on each tissue's bounding box)
+# Rows are in figure panel order, then in plotting order (later rows drawn on top).
+# Every panel uses the same square window, x and y in [-sa_half, sa_half].
+t_sa <- data.frame(cell_id   = sa$cell_id,
+                   sample    = as.character(sa$sample),
+                   condition = as.character(sa$condition),
+                   cell_type = as.character(sa$celltype),
+                   color_hex = unname(TIER1_COLORS[as.character(sa$celltype)]),
+                   x_um      = round(sa$x, 2),
+                   y_um      = round(sa$y, 2))
+stopifnot(!anyNA(t_sa))
+t_sa <- t_sa[order(match(t_sa$sample, sa_slots), seq_len(nrow(t_sa))), ]
+data.table::fwrite(t_sa, file.path(TAB_DIR, "TableSa_spatial_celltypes_cells.csv"))
+
+# ==============================================================================
+# 3. Figure Sb — cell-type percentages per sample
 # ==============================================================================
 FSB_WIDTH  <- 3.5   # in
 FSB_HEIGHT <- 2.8   # in
@@ -195,11 +304,9 @@ t_sb <- t_sb[order(t_sb$sample, t_sb$cell_type), ]
 write.csv(t_sb, file.path(TAB_DIR, "TableSb_celltype_percentages_per_sample.csv"), row.names = FALSE)
 
 # ==============================================================================
-# 3. Figure Sc — non-immune cell-type percentages, DKO vs WT (Dirichlet)
+# 4. Dirichlet box plots (Figure Se; the non-immune panel formerly Sc is Figure 7b)
 # ==============================================================================
-FSC_WIDTH     <- 2.8     # in
-FSC_HEIGHT    <- 2.4     # in
-DIR_SIG_ALPHA <- 0.05    # bracket shown when Dirichlet FDR-adjusted P < this (Sc, Sf)
+DIR_SIG_ALPHA <- 0.05    # bracket shown when Dirichlet FDR-adjusted P < this (Se)
 DIR_DODGE     <- 0.75
 
 DIRICHLET_DIR <- file.path(PROJECT_DIR, "output", "R", "11_spatial_dirichlet")
@@ -207,7 +314,7 @@ DIRICHLET_DIR <- file.path(PROJECT_DIR, "output", "R", "11_spatial_dirichlet")
 star_label <- function(p) ifelse(p < 0.001, "***", ifelse(p < 0.01, "**", "*"))
 
 # Per-sample percentages by condition (box + points), with a bracket over each
-# group whose Dirichlet FDR-adjusted P is below DIR_SIG_ALPHA (as Figure 7b).
+# group whose Dirichlet FDR-adjusted P is below DIR_SIG_ALPHA (as Figures 7a, 7b).
 # `pct`: columns group (factor, plotting order), condition, percent; `stat`: 11_01's
 # Dirichlet table with the group in column `group`.
 dirichlet_boxplot <- function(pct, stat, ylab, x_labels = waiver()) {
@@ -246,7 +353,7 @@ dirichlet_boxplot <- function(pct, stat, ylab, x_labels = waiver()) {
 }
 
 # Dirichlet-regression statistics behind a dirichlet_boxplot, in figure order. As
-# Table 7b: 11_01 fits the "common" parametrization, so each coefficient is the
+# Tables 7a, 7b: 11_01 fits the "common" parametrization, so each coefficient is the
 # DKO-vs-WT change in log(alpha_k), not in the percentage; direction is taken from
 # the observed mean percentages (11_01's "direction" column assumes the sign).
 dirichlet_table <- function(pct, stat, group_name) {
@@ -267,36 +374,13 @@ dirichlet_table <- function(pct, stat, group_name) {
   t
 }
 
-ef_prop <- read.csv(file.path(DIRICHLET_DIR, "epi_fib_proportions_per_sample.csv"),
-                    check.names = FALSE)
-ef_stat <- read.csv(file.path(DIRICHLET_DIR, "dirichlet_DKOvsWT_epi_fib.csv"),
-                    check.names = FALSE)
-ef_prop$percent   <- 100 * ef_prop$proportion
-ef_prop$group     <- factor(ef_prop$celltype, levels = EPITHELIAL_STROMAL_CELLTYPES)
-ef_prop$condition <- factor(ef_prop$condition, levels = c(REFERENCE_CONDITION, TEST_CONDITION))
-ef_stat$group     <- ef_stat$celltype
-stopifnot(!anyNA(ef_prop$group), setequal(ef_stat$group, EPITHELIAL_STROMAL_CELLTYPES),
-          nrow(ef_prop) == length(EPITHELIAL_STROMAL_CELLTYPES) * length(SAMPLE_COLORS))
-
-cat("Figure Sc, Dirichlet FDR-adjusted P:\n")
-print(ef_stat[order(ef_stat$p.adj), c("celltype", "pval", "p.adj")], row.names = FALSE)
-
-p_sc <- dirichlet_boxplot(ef_prop, ef_stat, "Non-immune cells (%)")
-save_pdf_png(p_sc, file.path(FIG_DIR, "FigureSc_nonimmune_percentages"),
-             width = FSC_WIDTH, height = FSC_HEIGHT)
-cat(sprintf("Figure Sc: %.1f x %.1f in, saved to %s\n", FSC_WIDTH, FSC_HEIGHT, FIG_DIR))
-
-# Table Sc: Dirichlet-regression statistics behind Figure Sc, in figure order
-t_sc <- dirichlet_table(ef_prop, ef_stat, "cell_type")
-write.csv(t_sc, file.path(TAB_DIR, "TableSc_nonimmune_percentages_dirichlet.csv"), row.names = FALSE)
-
 # ==============================================================================
-# 4. Figures Sd1-Sd4 — per-sample colocalization of CD8+ T C0-C3 with tumor,
+# 5. Figures Sc1-Sc4 — per-sample colocalization of CD8+ T C0-C3 with tumor,
 #    one panel per subtype
 # ==============================================================================
 FSD_SUBTYPES  <- c("0", "1", "2", "3")           # CD8+ T clusters (res 0.5)
 FSD_TARGET    <- "Tumor"                         # 20_01 target group
-FSD_PANELS    <- data.frame(panel = paste0("Sd", seq_along(FSD_SUBTYPES)), subtype = FSD_SUBTYPES)
+FSD_PANELS    <- data.frame(panel = paste0("Sc", seq_along(FSD_SUBTYPES)), subtype = FSD_SUBTYPES)
 FSD_SIG_ALPHA <- 0.05                            # star shown when FDR-adjusted P < this
 FSD_WIDTH     <- 2.3                             # in, per panel
 FSD_HEIGHT    <- 1.9                             # in, per panel
@@ -351,10 +435,10 @@ for (i in seq_len(nrow(FSD_PANELS))) {
   stem <- sprintf("Figure%s_CD8T_C%s_tumor_colocalization", pn, FSD_PANELS$subtype[i])
   save_pdf_png(fsd_panel(pn), file.path(FIG_DIR, stem), width = FSD_WIDTH, height = FSD_HEIGHT)
 }
-cat(sprintf("Figures Sd1-Sd%d: %.1f x %.1f in each, saved to %s\n", nrow(FSD_PANELS),
+cat(sprintf("Figures Sc1-Sc%d: %.1f x %.1f in each, saved to %s\n", nrow(FSD_PANELS),
             FSD_WIDTH, FSD_HEIGHT, FIG_DIR))
 
-# Table Sd: per-sample statistics behind Figures Sd1-Sd4, in panel order
+# Table Sc: per-sample statistics behind Figures Sc1-Sc4, in panel order
 t_sd <- data.frame(panel                   = sd_df$panel,
                    subtype                 = sd_df$subtype,
                    target                  = sd_df$target,
@@ -371,12 +455,12 @@ t_sd <- data.frame(panel                   = sd_df$panel,
                    call = ifelse(sd_df$padj_vs_random >= FSD_SIG_ALPHA, "not different from random",
                                  ifelse(sd_df$above, "closer than random", "farther than random")))
 t_sd <- t_sd[order(t_sd$panel, t_sd$sample), ]
-write.csv(t_sd, file.path(TAB_DIR, "TableSd_CD8T_tumor_colocalization_per_sample.csv"),
+write.csv(t_sd, file.path(TAB_DIR, "TableSc_CD8T_tumor_colocalization_per_sample.csv"),
           row.names = FALSE)
 
 # ==============================================================================
-# 5. Figure Se — distribution of cell types across domains, WT and DKO;
-#    Figure Se2 — the same for every sample
+# 6. Figure Sd — distribution of cell types across domains, WT and DKO;
+#    Figure Sd2 — the same for every sample
 # ==============================================================================
 FSE_WIDTH   <- PAGE_WIDTH
 FSE_HEIGHT  <- 3.2    # in, two stacked 4-row heatmaps
@@ -438,30 +522,30 @@ se_table <- function(d, by) {
 }
 
 se_df <- se_percent("condition")
-save_pdf_png(se_heatmap(se_df), file.path(FIG_DIR, "FigureSe_celltype_distribution_across_domains"),
+save_pdf_png(se_heatmap(se_df), file.path(FIG_DIR, "FigureSd_celltype_distribution_across_domains"),
              width = FSE_WIDTH, height = FSE_HEIGHT)
-cat(sprintf("Figure Se: %.1f x %.1f in, saved to %s\n", FSE_WIDTH, FSE_HEIGHT, FIG_DIR))
+cat(sprintf("Figure Sd: %.1f x %.1f in, saved to %s\n", FSE_WIDTH, FSE_HEIGHT, FIG_DIR))
 write.csv(se_table(se_df, "condition"),
-          file.path(TAB_DIR, "TableSe_celltype_distribution_across_domains.csv"), row.names = FALSE)
+          file.path(TAB_DIR, "TableSd_celltype_distribution_across_domains.csv"), row.names = FALSE)
 
-# Figure Se2: per sample, samples in SAMPLE_COLORS order. A cell type with few
-# cells in a sample gives noisy percentages; n_cells_celltype is in Table Se2.
+# Figure Sd2: per sample, samples in SAMPLE_COLORS order. A cell type with few
+# cells in a sample gives noisy percentages; n_cells_celltype is in Table Sd2.
 se2_df <- se_percent("sample")
 save_pdf_png(se_heatmap(se2_df),
-             file.path(FIG_DIR, "FigureSe2_celltype_distribution_across_domains_per_sample"),
+             file.path(FIG_DIR, "FigureSd2_celltype_distribution_across_domains_per_sample"),
              width = FSE_WIDTH, height = FSE2_HEIGHT)
-cat(sprintf("Figure Se2: %.1f x %.1f in, saved to %s\n", FSE_WIDTH, FSE2_HEIGHT, FIG_DIR))
+cat(sprintf("Figure Sd2: %.1f x %.1f in, saved to %s\n", FSE_WIDTH, FSE2_HEIGHT, FIG_DIR))
 t_se2 <- se_table(se2_df, "sample")
 t_se2 <- cbind(t_se2[1], condition = ifelse(t_se2$sample %in% WT_SAMPLES, REFERENCE_CONDITION,
                                             TEST_CONDITION), t_se2[-1])
-write.csv(t_se2, file.path(TAB_DIR, "TableSe2_celltype_distribution_across_domains_per_sample.csv"),
+write.csv(t_se2, file.path(TAB_DIR, "TableSd2_celltype_distribution_across_domains_per_sample.csv"),
           row.names = FALSE)
-cat("Figure Se2, fewest cells of a cell type in a sample:\n")
+cat("Figure Sd2, fewest cells of a cell type in a sample:\n")
 print(head(unique(t_se2[order(t_se2$n_cells_celltype), c("sample", "cell_type", "n_cells_celltype")]), 5),
       row.names = FALSE)
 
 # ==============================================================================
-# 6. Figure Sf — spatial-domain percentages, DKO vs WT (Dirichlet)
+# 7. Figure Se — spatial-domain percentages, DKO vs WT (Dirichlet)
 # ==============================================================================
 FSF_WIDTH  <- 2.2     # in
 FSF_HEIGHT <- 2.4     # in
@@ -477,21 +561,21 @@ dom_stat$group     <- dom_stat$domain
 stopifnot(!anyNA(dom_prop$group), setequal(dom_stat$group, DOMAIN_ORDER),
           nrow(dom_prop) == length(DOMAIN_ORDER) * length(SAMPLE_COLORS))
 
-cat("Figure Sf, Dirichlet FDR-adjusted P:\n")
+cat("Figure Se, Dirichlet FDR-adjusted P:\n")
 print(dom_stat[order(dom_stat$p.adj), c("domain", "pval", "p.adj")], row.names = FALSE)
 
 p_sf <- dirichlet_boxplot(dom_prop, dom_stat, "Cells in domain (%)", x_labels = disp_domain)
-save_pdf_png(p_sf, file.path(FIG_DIR, "FigureSf_domain_percentages"),
+save_pdf_png(p_sf, file.path(FIG_DIR, "FigureSe_domain_percentages"),
              width = FSF_WIDTH, height = FSF_HEIGHT)
-cat(sprintf("Figure Sf: %.1f x %.1f in, saved to %s\n", FSF_WIDTH, FSF_HEIGHT, FIG_DIR))
+cat(sprintf("Figure Se: %.1f x %.1f in, saved to %s\n", FSF_WIDTH, FSF_HEIGHT, FIG_DIR))
 
-# Table Sf: Dirichlet-regression statistics behind Figure Sf, in figure order
+# Table Se: Dirichlet-regression statistics behind Figure Se, in figure order
 # (domains under their data names, DOMAIN_NAMES)
 t_sf <- dirichlet_table(dom_prop, dom_stat, "domain")
-write.csv(t_sf, file.path(TAB_DIR, "TableSf_domain_percentages_dirichlet.csv"), row.names = FALSE)
+write.csv(t_sf, file.path(TAB_DIR, "TableSe_domain_percentages_dirichlet.csv"), row.names = FALSE)
 
 # ==============================================================================
-# 7. Figure Sg — Tumor Core pathways up in DKO, grouped by pathway module
+# 8. Figure Sf — Tumor Core pathways up in DKO, grouped by pathway module
 #    (formerly Figure 7n)
 # ==============================================================================
 # Module id (12_* "_pathway_modules.csv") -> group title, in plotting order
@@ -521,7 +605,7 @@ stopifnot(setequal(unique(pw_up$module), as.integer(names(FSG_GROUPS))))
 pw_up$neg_log_p <- -log10(pw_up$P.Value)
 
 # Pathway label: name without its database prefix, on one line (the database is
-# kept in Table Sg).
+# kept in Table Sf).
 # The one very long KEGG name loses its boilerplate prefix and is cut at a step.
 pw_up$source <- sub("^\\(([^)]*)\\).*$", "\\1", pw_up$display_name)
 pw_up$name   <- sub("^\\([^)]*\\) ", "", pw_up$display_name)
@@ -586,10 +670,10 @@ p_sg <- wrap_plots(fsg_plots, ncol = 2, widths = c(FSG_BAR_W, FSG_BOX_W), height
                                   tolower(disp_domain(DOMAIN_NAMES[[FSG_DOMAIN]]))),
                   theme = theme(plot.title = element_text(size = FIG_TITLE_PT, family = FIG_FONT,
                                                           hjust = 0.5, margin = margin(b = 2))))
-save_pdf_png(p_sg, file.path(FIG_DIR, "FigureSg_tumor_core_pathway_modules"),
+save_pdf_png(p_sg, file.path(FIG_DIR, "FigureSf_tumor_core_pathway_modules"),
              width = FSG_WIDTH, height = FSG_HEIGHT)
 
-# Table Sg: the pathways in Sg with their group, statistics and module common genes
+# Table Sf: the pathways in Sg with their group, statistics and module common genes
 t_sg <- do.call(rbind, lapply(names(FSG_GROUPS), function(mod) {
   d <- pw_up[pw_up$module == as.integer(mod), ]
   d <- d[order(d$P.Value), ]
@@ -598,12 +682,12 @@ t_sg <- do.call(rbind, lapply(names(FSG_GROUPS), function(mod) {
              P = d$P.Value, P_adj_BH = d$adj.P.Val,
              common_genes = gsub(";", ", ", pws$core_genes[pws$module == as.integer(mod)]))
 }))
-write.csv(t_sg, file.path(TAB_DIR, "TableSg_tumor_core_pathways.csv"), row.names = FALSE)
-cat(sprintf("Figure Sg: %d pathways in %d groups, %.2f x %.2f in\n", nrow(t_sg),
+write.csv(t_sg, file.path(TAB_DIR, "TableSf_tumor_core_pathways.csv"), row.names = FALSE)
+cat(sprintf("Figure Sf: %d pathways in %d groups, %.2f x %.2f in\n", nrow(t_sg),
             length(FSG_GROUPS), FSG_WIDTH, FSG_HEIGHT))
 
 # ==============================================================================
-# 8. Figure Si — CD8+ T genes whose expression changes along tumor proximity,
+# 9. Figure Sh — CD8+ T genes whose expression changes along tumor proximity,
 #    grouped by function
 # ==============================================================================
 # Functional category of each gene, in plotting order (top to bottom). Edit by
@@ -639,7 +723,7 @@ stopifnot(!anyDuplicated(unlist(FSI_CATEGORIES)))
 si_genes <- rownames(si$z_wt)
 si_missing <- setdiff(unlist(FSI_CATEGORIES), si_genes)
 if (length(si_missing))
-  message("Figure Si: listed genes not in the heatmap, skipped: ",
+  message("Figure Sh: listed genes not in the heatmap, skipped: ",
           paste(si_missing, collapse = ", "))
 si_cat <- setNames(rep(FSI_OTHER, length(si_genes)), si_genes)
 for (k in names(FSI_CATEGORIES))
@@ -710,13 +794,13 @@ FSI_AXIS_PT <- 16
 p_si <- p_sh_heat / p_sh_axis + plot_layout(heights = unit(c(1, FSI_AXIS_PT), c("null", "pt")))
 FSI_HEIGHT <- (length(si_genes) * FSI_ROW_PT + (length(si_levels) - 1) * 2.5 + 20 +
                FSI_AXIS_PT) / 72
-save_pdf_png(p_si, file.path(FIG_DIR, "FigureSi_CD8T_tumor_proximity_trajectories"),
+save_pdf_png(p_si, file.path(FIG_DIR, "FigureSh_CD8T_tumor_proximity_trajectories"),
              width = FSI_WIDTH, height = FSI_HEIGHT)
-cat(sprintf("Figure Si: %d genes in %d categories (%d in %s), %.1f x %.1f in\n",
+cat(sprintf("Figure Sh: %d genes in %d categories (%d in %s), %.1f x %.1f in\n",
             length(si_genes), length(si_levels), sum(si_cat == FSI_OTHER), FSI_OTHER,
             FSI_WIDTH, FSI_HEIGHT))
 
-# Table Si: one row per gene in figure order, with its category and the 15_04
+# Table Sh: one row per gene in figure order, with its category and the 15_04
 # condition tests (shape = trajectory shape, level = overall level, DKO vs WT)
 si_sig <- si$sig[match(si_order, si$sig$gene), ]
 t_si <- data.frame(functional_category = si_cat[si_order], gene = si_order,
@@ -725,16 +809,16 @@ t_si <- data.frame(functional_category = si_cat[si_order], gene = si_order,
                    P_level = si_sig$p_level, P_adj_BH_level = si_sig$fdr_level,
                    mean_log_fit_DKO_minus_WT = unname(rowMeans(si$fit_dko - si$fit_wt)[si_order]),
                    mean_z_DKO_minus_WT = unname(si_diff[si_order]))
-write.csv(t_si, file.path(TAB_DIR, "TableSi_CD8T_tumor_proximity_trajectories.csv"),
+write.csv(t_si, file.path(TAB_DIR, "TableSh_CD8T_tumor_proximity_trajectories.csv"),
           row.names = FALSE)
 
 # ==============================================================================
-# 9. Figure Sh — tumor proximity score across the tissue
+# 10. Figure Sg — tumor proximity score across the tissue
 # ==============================================================================
-FSH_NCOL        <- 4       # panels per row (max samples per condition), as Figure 7a
+FSH_NCOL        <- 4       # panels per row (max samples per condition), as Figure Sa
 FSH_MAPS_W      <- 3.6     # in, 2 x 4 grid of maps
 FSH_LEGEND_W    <- 0.5     # in
-FSH_PTSIZE      <- 1.6     # scattermore point size (pixels at FIG_DPI), as Figure 7a
+FSH_PTSIZE      <- 1.6     # scattermore point size (pixels at FIG_DPI), as Figure Sa
 FSH_SCALEBAR_UM <- 500
 FSH_PAD         <- 1.03    # margin around the largest tissue
 
@@ -753,7 +837,7 @@ sh_panel_in <- FSH_MAPS_W / FSH_NCOL
 sh_px <- round(sh_panel_in * FIG_DPI)
 FSH_HEIGHT <- 2 * (sh_panel_in + 0.13)
 set.seed(SEED)
-sh <- sh[sample(nrow(sh)), ]   # shuffled draw order, as Figure 7a
+sh <- sh[sample(nrow(sh)), ]   # shuffled draw order, as Figure Sa
 
 # One sample panel (NA = empty slot; the first empty slot carries the scale bar)
 fsh_panel <- function(s, scale_bar = FALSE) {
@@ -783,37 +867,37 @@ sh_sb <- which(is.na(sh_slots))[1]
 p_sh <- wrap_plots(lapply(seq_along(sh_slots), function(k)
   fsh_panel(sh_slots[k], scale_bar = isTRUE(k == sh_sb))), ncol = FSH_NCOL) +
   plot_layout(guides = "collect")
-save_pdf_png(p_sh, file.path(FIG_DIR, "FigureSh_tumor_proximity_score_maps"),
+save_pdf_png(p_sh, file.path(FIG_DIR, "FigureSg_tumor_proximity_score_maps"),
              width = FSH_MAPS_W + FSH_LEGEND_W, height = FSH_HEIGHT)
-cat(sprintf("Figure Sh: %d cells, window +/- %.0f µm, %.1f x %.2f in\n", nrow(sh), sh_half,
+cat(sprintf("Figure Sg: %d cells, window +/- %.0f µm, %.1f x %.2f in\n", nrow(sh), sh_half,
             FSH_MAPS_W + FSH_LEGEND_W, FSH_HEIGHT))
 
-# Table Sh: one row per cell, coordinates as plotted (µm, centred per tissue)
+# Table Sg: one row per cell, coordinates as plotted (µm, centred per tissue)
 t_sh <- data.frame(cell_id = sh$cell_id, sample = sh$sample,
                    condition = ifelse(sh$sample %in% WT_SAMPLES, REFERENCE_CONDITION, TEST_CONDITION),
                    x_um = round(sh$x, 2), y_um = round(sh$y, 2), tumor_proximity_score = sh$tumor_score)
 t_sh <- t_sh[order(match(t_sh$sample, names(SAMPLE_COLORS)), t_sh$cell_id), ]
-data.table::fwrite(t_sh, file.path(TAB_DIR, "TableSh_tumor_proximity_score_cells.csv"))
+data.table::fwrite(t_sh, file.path(TAB_DIR, "TableSg_tumor_proximity_score_cells.csv"))
 
 # ==============================================================================
-# 10. Compiled supplementary figure — the panels above drawn on one page
+# 11. Compiled supplementary figure — the panels above drawn on one page
 # ==============================================================================
-# Rows (top to bottom): a (empty, added by hand) | b | c, equal boxes; d = Sd1-Sd4
-# side by side; e (Se, shorter than its own file); f, g and h (Sh maps) stacked in
-# the left column with i (Si) on the right, f + g + h as tall as i. Se2 is not
+# Rows (top to bottom): a (Sa maps, black) | b (rest of the row); c = Sc1-Sc4
+# side by side; d (Sd, shorter than its own file); e, f and g (Sg maps) stacked in
+# the left column with h (Sh) on the right, e + f + g as tall as h. Sd2 is not
 # included. Each plot
 # object is redrawn into its box (vector), so panels take the box sizes, not
 # their stand-alone file sizes.
 FS_MARGIN <- 0.1                      # in, page margin
 FS_GAP    <- 0.08                     # in, between rows and boxes
-FS_ROW1_H <- 2.1                      # in, a | b | c
-FS_ROW2_H <- FSD_HEIGHT               # d
-FS_ROW3_H <- 2.3                      # e (Se's own file is 3.2 in)
-FS_F_H    <- 1.8                      # in, f; g fills h's height left over by f and i
-FS_G_BOX_W <- 1.25                    # in, g's common-genes column (wider than FSG_BOX_W: g is shorter here)
-FS_LEFT_W <- 3.2                      # in, left column of the last row (f, g, i); h gets the rest
+FS_ROW1_H <- FSA_HEIGHT               # in, a | b
+FS_ROW2_H <- FSD_HEIGHT               # c
+FS_ROW3_H <- 2.3                      # d (Sd's own file is 3.2 in)
+FS_F_H    <- 1.8                      # in, e; f fills the height left over by e, g and h
+FS_G_BOX_W <- 1.25                    # in, f's common-genes column (wider than FSG_BOX_W: f is shorter here)
+FS_LEFT_W <- 3.2                      # in, left column of the last row (e, f, g); h gets the rest
 
-# b in a third of the page: cell counts above the bars turned vertical, smaller legend
+# b in the rest of row 1: cell counts above the bars turned vertical, smaller legend
 p_fs_b <- p_sb
 p_fs_b$layers[[2]] <- geom_text(data = sb_n, aes(sample, 100, label = sprintf("%.1fk", n / 1000)),
                                 inherit.aes = FALSE, angle = 90, hjust = -0.15, vjust = 0.5,
@@ -822,10 +906,10 @@ p_fs_b <- suppressMessages(
   p_fs_b + scale_y_continuous(expand = expansion(mult = c(0, 0.16)), breaks = seq(0, 100, 25)) +
     theme(legend.text = element_text(size = FIG_TEXT_PT - 1), legend.key.size = unit(5, "pt")))
 
-# g shorter than its own file: wider common-genes boxes so their gene lists fit
+# f shorter than its own file: wider common-genes boxes so their gene lists fit
 p_fs_g <- p_sg + plot_layout(widths = c(FSG_BAR_W, FS_G_BOX_W))
 
-# d: the four colocalization panels in one row, y-axis title on the first only
+# c: the four colocalization panels in one row, y-axis title on the first only
 p_fs_d <- wrap_plots(lapply(seq_len(nrow(FSD_PANELS)), function(i) {
   p <- fsd_panel(FSD_PANELS$panel[i])
   if (i > 1) p <- p + theme(axis.title.y = element_blank())
@@ -833,23 +917,23 @@ p_fs_d <- wrap_plots(lapply(seq_len(nrow(FSD_PANELS)), function(i) {
 }), nrow = 1)
 
 fs_w  <- PAGE_WIDTH
-fs_w3 <- (fs_w - 2 * FS_GAP) / 3
+fs_b_w <- fs_w - FSA_WIDTH - FS_GAP   # b, right of the Sa maps
 fs_right_w <- fs_w - FS_GAP - FS_LEFT_W
 fs_row4_h  <- FSI_HEIGHT
-# h (Sh maps) under f and g: two rows of square maps across the column, legend at right
+# g (Sg maps) under e and f: two rows of square maps across the column, legend at right
 fs_h_h <- 2 * ((FS_LEFT_W - FSH_LEGEND_W) / FSH_NCOL + 0.13)
 fs_g_h <- fs_row4_h - FS_F_H - fs_h_h - 2 * FS_GAP
 fs_row4_y <- FS_ROW1_H + FS_ROW2_H + FS_ROW3_H + 3 * FS_GAP
-fs_boxes <- list(   # letter, plot (NULL = empty), x, y (top-left, from page top), w, h
-  list("a", NULL,      0,                    0, fs_w3, FS_ROW1_H),
-  list("b", p_fs_b,    fs_w3 + FS_GAP,       0, fs_w3, FS_ROW1_H),
-  list("c", p_sc,      2 * (fs_w3 + FS_GAP), 0, fs_w3, FS_ROW1_H),
-  list("d", p_fs_d,    0, FS_ROW1_H + FS_GAP, fs_w, FS_ROW2_H),
-  list("e", se_heatmap(se_df), 0, FS_ROW1_H + FS_ROW2_H + 2 * FS_GAP, fs_w, FS_ROW3_H),
-  list("f", p_sf, 0, fs_row4_y, FS_LEFT_W, FS_F_H),
-  list("g", p_fs_g, 0, fs_row4_y + FS_F_H + FS_GAP, FS_LEFT_W, fs_g_h),
-  list("h", p_sh, 0, fs_row4_y + FS_F_H + fs_g_h + 2 * FS_GAP, FS_LEFT_W, fs_h_h),
-  list("i", p_si, FS_LEFT_W + FS_GAP, fs_row4_y, fs_right_w, fs_row4_h))
+fs_boxes <- list(   # letter, plot, x, y (top-left, from page top), w, h
+  list("a", fsa_figure(BG_THEMES$black), 0, 0, FSA_WIDTH, FS_ROW1_H),
+  list("b", p_fs_b,    FSA_WIDTH + FS_GAP, 0, fs_b_w, FS_ROW1_H),
+  list("c", p_fs_d,    0, FS_ROW1_H + FS_GAP, fs_w, FS_ROW2_H),
+  list("d", se_heatmap(se_df), 0, FS_ROW1_H + FS_ROW2_H + 2 * FS_GAP, fs_w, FS_ROW3_H),
+  list("e", p_sf, 0, fs_row4_y, FS_LEFT_W, FS_F_H),
+  list("f", p_fs_g, 0, fs_row4_y + FS_F_H + FS_GAP, FS_LEFT_W, fs_g_h),
+  list("g", p_sh, 0, fs_row4_y + FS_F_H + fs_g_h + 2 * FS_GAP, FS_LEFT_W, fs_h_h),
+  list("h", p_si, FS_LEFT_W + FS_GAP, fs_row4_y, fs_right_w, fs_row4_h))
+FS_DARK <- "a"                        # boxes on black: white letter
 fs_page_w <- fs_w + 2 * FS_MARGIN
 fs_page_h <- FS_ROW1_H + FS_ROW2_H + FS_ROW3_H + fs_row4_h + 3 * FS_GAP + 2 * FS_MARGIN
 
@@ -863,7 +947,8 @@ fs_draw <- function() {
     if (!is.null(b[[2]])) print(b[[2]], vp = vp, newpage = FALSE)
     grid::grid.text(toupper(b[[1]]), x = unit(x + 0.02, "in"), y = unit(y - 0.02, "in"),
                     just = c("left", "top"),
-                    gp = grid::gpar(fontfamily = FIG_FONT, fontface = "bold", fontsize = 8))
+                    gp = grid::gpar(fontfamily = FIG_FONT, fontface = "bold", fontsize = 8,
+                                    col = if (b[[1]] %in% FS_DARK) "white" else "black"))
   }
 }
 cairo_pdf(file.path(FIG_DIR, "FigureS_compiled.pdf"), width = fs_page_w, height = fs_page_h)

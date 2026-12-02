@@ -35,8 +35,8 @@
 #     L = links, O = the other cells of the pool. Null: the focal label permuted
 #     among the pool, which controls for where cells of that kind sit (e.g. a
 #     tissue architecture that moves all immune cells toward or away from tumor).
-# DKO vs WT (the 7 samples are the replicates; likelihood-ratio tests, BH across
-# pairs, plus Storey q-values over the same family, pi0 from the single-lambda
+# DKO vs WT (the 7 samples are the replicates; likelihood-ratio tests, BH within
+# each PAIRS family, plus Storey q-values over the same family, pi0 from the single-lambda
 # estimator at lambda = 0.5 (pi0 = 1, i.e. the BH value, if that fails):
 #   Primary    sample-level binomial GLMM, one row per sample: focal links to T
 #              out of all focal links ~ condition + offset(logit expected) +
@@ -45,6 +45,12 @@
 #              other pool cells): links to T ~ group * condition + (1 | sample)
 #              + (1 | sample:group); the interaction tests whether the focal
 #              group's preference over the rest of its kind changes.
+# Link density (columns linkDensity_*, tables only): focal-target links per 1,000
+#   links of the whole section. Unlike the scores above it keeps cell abundance
+#   (~ 2 p_F p_T under random mixing, p = share of cells), so it measures how much
+#   focal-target proximity a tissue has, not how the cells are arranged. DKO vs WT:
+#   binomial GLMM, focal-target links out of all section links ~ condition +
+#   (1 | sample), LRT, BH within each PAIRS family.
 # Neighborhood profile (RUN_NEIGHBORHOOD_PROFILE): both comparisons for every
 # cell label as partner (random cells drawn from all cells of the sample),
 # z-scored per sample (FDR across partners), and DKO vs WT per partner with the
@@ -124,8 +130,8 @@ if (DC_GROUPING == "combined") {
 #               other QC-pass CD8+ T, Cxcl16+ macrophages vs other macrophages,
 #               each DC type vs the other DC types
 #   display     name in plots and tables
-# CD8+ T subtypes tested as focal groups: every 03_01 cluster at TCELL_CLUSTER_COL
-# except EXCLUDE_SUBTYPES (excluded subtypes stay in the CD8T_QC same_kind pool)
+# CD8+ T subtype groups: every 03_01 cluster at TCELL_CLUSTER_COL except
+# EXCLUDE_SUBTYPES (excluded subtypes stay in the CD8T_QC same_kind pool)
 EXCLUDE_SUBTYPES <- character(0)   # e.g. "CD8T_C0"
 CD8T_SUBTYPES <- setdiff(paste0("CD8T_C", sort(unique(read.csv(TCELL_ASSIGN_CSV)[[TCELL_CLUSTER_COL]]))),
                          EXCLUDE_SUBTYPES)
@@ -150,10 +156,25 @@ GROUPS <- c(
   )
 )
 
-# Focal -> target pairs: every CD8+ T subtype (C0-C3) -> tumor. One
-# primary test each (BH across all rows), plus the secondary test vs the other
-# QC-pass CD8+ T cells. Add rows (and GROUPS entries) for other pairs.
-PAIRS <- tidyr::expand_grid(focal = CD8T_SUBTYPES, target = "Tumor")
+# Focal -> target pairs, one per line (names from GROUPS). Each pair gets the
+# primary test vs random cells and, if the focal group has a same_kind pool, the
+# secondary test vs its peers. DKO vs WT P values are BH-adjusted within each
+# family, so adding pairs to one family leaves the others unchanged.
+PAIRS <- tibble::tribble(
+  ~focal,              ~target,             ~family,
+  "CD8T_C0",           "Tumor",             "CD8T_subtypes",
+  "CD8T_C1",           "Tumor",             "CD8T_subtypes",
+  "CD8T_C2",           "Tumor",             "CD8T_subtypes",
+  "CD8T_C3",           "Tumor",             "CD8T_subtypes",
+  "Cxcl16_macrophage", "Tumor",             "myeloid",
+  "Ccr7_DC",           "Tumor",             "myeloid",
+  "pDC",               "Tumor",             "myeloid",
+  "cDC1",              "Tumor",             "myeloid"# ,
+  # "CD8T_C2",           "Cxcl16_macrophage", "CD8T_C2_partners",
+  # "CD8T_C2",           "Ccr7_DC",           "CD8T_C2_partners"
+)
+if (DC_GROUPING == "combined")   # the three DC groups become one "DC" group
+  PAIRS <- distinct(mutate(PAIRS, focal = ifelse(focal %in% c("Ccr7_DC", "pDC", "cDC1"), "DC", focal)))
 
 stopifnot(all(c(PAIRS$focal, PAIRS$target) %in% names(GROUPS)),
           !anyDuplicated(paste(PAIRS$focal, PAIRS$target)),
@@ -171,7 +192,8 @@ writeLines(c(sprintf("20_01 cell-cell colocalization, run %s", format(Sys.time()
                      c(SEED, GRAPH_METHOD, DELAUNAY_HOPS, K_NN, RADIUS, N_PERM, TCELL_CLUSTER_COL, FOCUS_SAMPLE,
                        RUN_NEIGHBORHOOD_PROFILE, paste(EXCLUDE_SUBTYPES, collapse = ", "), DC_GROUPING)),
              "", "GROUPS:", sprintf("  %-18s %s", names(GROUPS), sapply(names(GROUPS), spec_txt)),
-             "", "PAIRS (focal -> target):", sprintf("  %s -> %s", PAIRS$focal, PAIRS$target)),
+             "", "PAIRS (focal -> target [BH family]):",
+             sprintf("  %s -> %s [%s]", PAIRS$focal, PAIRS$target, PAIRS$family)),
            file.path(OUTPUT_BASE, "run_parameters.txt"))
 
 # =============================================================================
@@ -317,6 +339,13 @@ glmm_vs_same_kind <- function(sample, condition, k_f, n_f, k_o, n_o) {
           cbind(k, o) ~ group + condition + (1 | sample) + (1 | sample:group), d)
 }
 
+# Link density DKO vs WT: k focal-target links out of all L links of the section
+glmm_link_density <- function(sample, condition, k, L) {
+  d <- data.frame(sample = sample, k = k, o = L - k,
+                  condition = factor(condition, levels = c(REFERENCE_CONDITION, TEST_CONDITION)))
+  fit_lrt(cbind(k, o) ~ condition + (1 | sample), cbind(k, o) ~ 1 + (1 | sample), d)
+}
+
 sig_label <- function(p) case_when(is.na(p) ~ "", p < 0.001 ~ "***", p < 0.01 ~ "**",
                                    p < 0.05 ~ "*", p < FDR_THRESHOLD ~ "^", TRUE ~ "")
 
@@ -395,6 +424,7 @@ for (si in seq_along(samples)) {
   mem <- member[idx, , drop = FALSE]
   A <- build_graph(xy[idx, ])
   deg <- rowSums(A)
+  n_links_s <- sum(A) / 2
   graph_summary[[s]] <- data.frame(sample = s, n_cells = length(idx), n_links = sum(A) / 2,
                                    mean_degree = mean(deg), frac_isolated = mean(deg == 0))
   cat(sprintf("\n--- %s: %d cells, %d links, mean degree %.1f ---\n", s, length(idx), sum(A) / 2, mean(deg)))
@@ -440,7 +470,9 @@ for (si in seq_along(samples)) {
         log2_null_lo = log2(quantile(frac_null, 0.025, names = FALSE) / mean(frac_null)),
         log2_null_hi = log2(quantile(frac_null, 0.975, names = FALSE) / mean(frac_null)),
         z_vs_random = (frac_obs - mean(frac_null)) / sd(frac_null),
-        p_vs_random_two_sided = p_two(frac_obs, frac_null)
+        p_vs_random_two_sided = p_two(frac_obs, frac_null),
+        linkDensity_focal_target_links = fT, linkDensity_total_links_sample = n_links_s,
+        linkDensity_per_1000_links = 1000 * fT / n_links_s
       )
 
       # Secondary: focal vs the other cells of its kind (labels permuted in the pool)
@@ -511,7 +543,7 @@ pair_samples <- bind_rows(pair_res) %>%
 write.csv(pair_samples, file.path(OUTPUT_BASE, "pairwise_colocalization_per_sample.csv"), row.names = FALSE)
 
 # =============================================================================
-# 4. DKO vs WT per pair: sample-level GLMMs, BH across pairs
+# 4. DKO vs WT per pair: sample-level GLMMs, BH across the pairs of a family
 # =============================================================================
 pair_df <- bind_rows(lapply(seq_len(nrow(PAIRS)), function(i) {
   f <- PAIRS$focal[i]; tg <- PAIRS$target[i]
@@ -523,8 +555,10 @@ pair_df <- bind_rows(lapply(seq_len(nrow(PAIRS)), function(i) {
     glmm_vs_same_kind(d$sample, d$condition, d$focal_links_target, d$focal_links_total,
                       d$same_kind_links_target, d$same_kind_links_total)
   lor <- if (is.null(same_kind_of(f))) rep(NA, nrow(d)) else d$logOR_vs_same_kind
+  g3 <- glmm_link_density(d$sample, d$condition, d$linkDensity_focal_target_links,
+                          d$linkDensity_total_links_sample)
   data.frame(
-    pair_id = paste(f, tg, sep = "->"), focal_key = f, target_key = tg,
+    pair_id = paste(f, tg, sep = "->"), family = PAIRS$family[i], focal_key = f, target_key = tg,
     focal = disp(f), target = disp(tg),
     n_samples_WT = sum(!dko), n_samples_DKO = sum(dko),
     mean_log2_enrich_WT = mean(d$log2_enrich_vs_random[!dko]),
@@ -535,22 +569,30 @@ pair_df <- bind_rows(lapply(seq_len(nrow(PAIRS)), function(i) {
     same_kind = if (is.null(same_kind_of(f))) NA else same_kind_of(f),
     mean_logOR_vs_same_kind_WT = mean(lor[!dko]), mean_logOR_vs_same_kind_DKO = mean(lor[dko]),
     sameKindGLMM_log_odds_DKO_vs_WT = unname(g2[["est"]]), sameKindGLMM_se = unname(g2[["se"]]),
-    sameKindGLMM_singular = as.logical(g2[["singular"]]), sameKindGLMM_P = unname(g2[["p_lrt"]]))
+    sameKindGLMM_singular = as.logical(g2[["singular"]]), sameKindGLMM_P = unname(g2[["p_lrt"]]),
+    linkDensity_mean_per_1000_links_WT = mean(d$linkDensity_per_1000_links[!dko]),
+    linkDensity_mean_per_1000_links_DKO = mean(d$linkDensity_per_1000_links[dko]),
+    linkDensity_GLMM_log_odds_DKO_vs_WT = unname(g3[["est"]]), linkDensity_GLMM_se = unname(g3[["se"]]),
+    linkDensity_GLMM_singular = as.logical(g3[["singular"]]), linkDensity_GLMM_P = unname(g3[["p_lrt"]]))
 })) %>%
+  group_by(family) %>%
   mutate(sampleGLMM_P_adj_BH = p.adjust(sampleGLMM_P, "BH"),
          sampleGLMM_qvalue = storey_q(sampleGLMM_P),
          sampleGLMM_qvalue_pi0 = attr(sampleGLMM_qvalue, "pi0"), .after = sampleGLMM_P) %>%
   mutate(sameKindGLMM_P_adj_BH = p.adjust(sameKindGLMM_P, "BH"),
          sameKindGLMM_qvalue = storey_q(sameKindGLMM_P),
          sameKindGLMM_qvalue_pi0 = attr(sameKindGLMM_qvalue, "pi0"), .after = sameKindGLMM_P) %>%
+  mutate(linkDensity_GLMM_P_adj_BH = p.adjust(linkDensity_GLMM_P, "BH"), .after = linkDensity_GLMM_P) %>%
+  ungroup() %>%
   mutate(across(ends_with("_qvalue"), as.numeric))
 write.csv(pair_df, file.path(OUTPUT_BASE, "pairwise_colocalization_DKOvsWT.csv"), row.names = FALSE)
-cat("\n== Pairwise colocalization, DKO vs WT (sample-level GLMMs, BH across pairs) ==\n")
-print(pair_df %>% select(focal, target, sampleGLMM_P, sampleGLMM_P_adj_BH, sampleGLMM_qvalue,
+cat("\n== Pairwise colocalization, DKO vs WT (sample-level GLMMs, BH within family) ==\n")
+print(pair_df %>% select(family, focal, target, sampleGLMM_P, sampleGLMM_P_adj_BH, sampleGLMM_qvalue,
                          sampleGLMM_singular, sameKindGLMM_P, sameKindGLMM_P_adj_BH,
                          sameKindGLMM_qvalue, sameKindGLMM_singular), digits = 3)
-cat(sprintf("Storey pi0: vs random %.2f, vs same kind %.2f\n",
-            pair_df$sampleGLMM_qvalue_pi0[1], pair_df$sameKindGLMM_qvalue_pi0[1]))
+pi0 <- distinct(pair_df, family, sampleGLMM_qvalue_pi0, sameKindGLMM_qvalue_pi0)
+cat(sprintf("Storey pi0 [%s]: vs random %.2f, vs same kind %.2f\n",
+            pi0$family, pi0$sampleGLMM_qvalue_pi0, pi0$sameKindGLMM_qvalue_pi0), sep = "")
 # Every primary fit must exist; singular fits (between-sample variance 0, e.g.
 # rare targets) are flagged in the table and checked again where P is reported
 stopifnot(!anyNA(pair_df$sampleGLMM_P))
@@ -622,7 +664,7 @@ for (f in FOCAL_GROUPS) {
     save_pdf_png(p_vs, file.path(out_dir, "focal_vs_same_kind_per_sample"), width = 7.5, height = 1 + 3 * n_tg)
   }
 
-  # 5c. DKO vs WT per target (P_adj = sample-level GLMM, BH across pairs)
+  # 5c. DKO vs WT per target (P_adj = sample-level GLMM, BH within the family)
   for (tg in unique(tests$target)) {
     pr <- pair_df %>% filter(focal_key == f, target_key == tg)
     d <- tests %>% filter(target == tg) %>%

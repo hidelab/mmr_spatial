@@ -372,7 +372,7 @@ assign_df <- data.frame(cell = colnames(tcell),
                         Embeddings(tcell, "umap_tcell"), check.names = FALSE)
 write.csv(assign_df, file.path(OUTPUT_DIR, "tcell_cluster_assignments.csv"), row.names = FALSE)
 
-save_rds_new(tcell, file.path(OUTPUT_DIR, "DKO_CD8T_clusters.rds"))
+saveRDS(tcell, file.path(OUTPUT_DIR, "DKO_CD8T_clusters.rds"))
 
 cat(sprintf("\nEmbedding: %s, dims 1:%d; primary clustering: %s (%d clusters)\n",
             harmony_red, npc_use, primary_col, n_clust))
