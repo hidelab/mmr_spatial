@@ -84,10 +84,10 @@ source(file.path(PROJECT_DIR, "code", "R", "00_utils.R"))
 # Parameters
 # =============================================================================
 SEED              <- 42
-GRAPH_METHOD      <- "delaunay"   # "knn" or "delaunay" (see header)
+GRAPH_METHOD      <- "knn"   # "knn" or "delaunay" (see header)
 DELAUNAY_HOPS     <- 2            # graph distance of a Delaunay link (delaunay only)
 K_NN              <- 30           # neighbors per cell (knn only)
-RADIUS            <- 100          # max link length, both methods (microns)
+RADIUS            <- 30          # max link length, both methods (microns)
 N_PERM            <- 2000        # permutations per sample and comparison
 TCELL_ASSIGN_CSV  <- file.path(PROJECT_DIR, "output", "R", "03_t_cell_clusters",
                                "tcell_cluster_assignments.csv")   # from 03_01
@@ -109,7 +109,7 @@ DC_GROUPING <- c(intersect(cl_args, c("separate", "combined")), "separate")[1]
 GRAPH_METHOD <- c(intersect(cl_args, c("knn", "delaunay")), GRAPH_METHOD)[1]
 if (any(hop_arg)) DELAUNAY_HOPS <- as.integer(sub("^hops=", "", tail(cl_args[hop_arg], 1)))
 if (GRAPH_METHOD == "knn") {
-  OUTPUT_BASE <- file.path(OUTPUT_BASE, "knn")
+  OUTPUT_BASE <- file.path(OUTPUT_BASE, "")
   dir.create(OUTPUT_BASE, recursive = TRUE, showWarnings = FALSE)
 } else if (DELAUNAY_HOPS != 2) {   # 2 hops = primary, stays in OUTPUT_BASE
   OUTPUT_BASE <- file.path(OUTPUT_BASE, sprintf("delaunay_%dhop", DELAUNAY_HOPS))
@@ -144,7 +144,11 @@ GROUPS <- c(
     Macrophage        = list(labels = grep("^Macrophage", TIER1_ORDER, value = TRUE),
                              display = "macrophages"),
     Cxcl16_macrophage = list(labels = "Macrophage (Cxcl16+)", same_kind = "Macrophage",
-                             display = "Cxcl16+ macrophage")
+                             display = "Cxcl16+ macrophage"),
+    Arg1_macrophage   = list(labels = "Macrophage (Arg1+)", same_kind = "Macrophage",
+                             display = "Arg1+ macrophage"),
+    Mrc1_macrophage   = list(labels = "Macrophage (Mrc1+)", same_kind = "Macrophage",
+                             display = "Mrc1+ macrophage")
   ),
   if (DC_GROUPING == "separate") list(
     DC_all            = list(labels = DC_TYPES, display = "DCs"),
@@ -167,11 +171,13 @@ PAIRS <- tibble::tribble(
   "CD8T_C2",           "Tumor",             "CD8T_subtypes",
   "CD8T_C3",           "Tumor",             "CD8T_subtypes",
   "Cxcl16_macrophage", "Tumor",             "myeloid",
+  "Arg1_macrophage",   "Tumor",             "myeloid",
+  "Mrc1_macrophage",   "Tumor",             "myeloid",
   "Ccr7_DC",           "Tumor",             "myeloid",
   "pDC",               "Tumor",             "myeloid",
-  "cDC1",              "Tumor",             "myeloid"# ,
-  # "CD8T_C2",           "Cxcl16_macrophage", "CD8T_C2_partners",
-  # "CD8T_C2",           "Ccr7_DC",           "CD8T_C2_partners"
+  "cDC1",              "Tumor",             "myeloid" ,
+  "CD8T_C2",           "Cxcl16_macrophage", "CD8T_C2_partners",
+  "CD8T_C2",           "Ccr7_DC",           "CD8T_C2_partners"
 )
 if (DC_GROUPING == "combined")   # the three DC groups become one "DC" group
   PAIRS <- distinct(mutate(PAIRS, focal = ifelse(focal %in% c("Ccr7_DC", "pDC", "cDC1"), "DC", focal)))
@@ -586,6 +592,27 @@ pair_df <- bind_rows(lapply(seq_len(nrow(PAIRS)), function(i) {
   ungroup() %>%
   mutate(across(ends_with("_qvalue"), as.numeric))
 write.csv(pair_df, file.path(OUTPUT_BASE, "pairwise_colocalization_DKOvsWT.csv"), row.names = FALSE)
+
+# Summary of every prespecified pair (primary test only): mean colocalization
+# score (log2 observed / expected vs random cells) per condition, the DKO - WT
+# difference, and the sample-level GLMM (LRT P; BH within the pair's family and,
+# for comparison, BH across all PAIRS together)
+summary_df <- pair_df %>%
+  transmute(family, focal, target,
+            n_samples_WT, n_samples_DKO,
+            mean_log2_obs_exp_WT = mean_log2_enrich_WT,
+            mean_log2_obs_exp_DKO = mean_log2_enrich_DKO,
+            delta_DKO_minus_WT = diff_DKO_minus_WT,
+            GLMM_odds_ratio_DKO_vs_WT = exp(sampleGLMM_log_odds_DKO_vs_WT),
+            GLMM_P = sampleGLMM_P,
+            GLMM_P_adj_BH = sampleGLMM_P_adj_BH,
+            n_comparisons_BH = as.integer(ave(sampleGLMM_P, family, FUN = length)),
+            GLMM_P_adj_BH_all_pairs = p.adjust(sampleGLMM_P, "BH"),
+            n_comparisons_BH_all_pairs = n(),
+            GLMM_singular = sampleGLMM_singular) %>%
+  arrange(factor(family, levels = unique(PAIRS$family)), GLMM_P)
+write.csv(summary_df, file.path(OUTPUT_BASE, "SUMMARY_all_colocalizations_sampleGLMM.csv"),
+          row.names = FALSE)
 cat("\n== Pairwise colocalization, DKO vs WT (sample-level GLMMs, BH within family) ==\n")
 print(pair_df %>% select(family, focal, target, sampleGLMM_P, sampleGLMM_P_adj_BH, sampleGLMM_qvalue,
                          sampleGLMM_singular, sameKindGLMM_P, sameKindGLMM_P_adj_BH,

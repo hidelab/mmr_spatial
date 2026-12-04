@@ -757,9 +757,22 @@ wrap_word_lines <- function(words, width) {
   line
 }
 
-# Save a pathway-analysis ggplot as <stem>.pdf and <stem>.png
+# Open a PDF device for figures: macOS's Quartz PDF writer where available, else
+# cairo_pdf. cairo_pdf lays text out through Pango, which (since 1.44) rounds
+# every glyph position to a whole point in a PDF, so small text (6-7 pt) is
+# unevenly spaced and ~5-8% too wide; Quartz uses the font's exact metrics and
+# embeds the font (Arial as a TrueType subset). White background, as cairo_pdf.
+fig_pdf <- function(file, width, height, ...) {
+  if (capabilities("aqua")) {
+    grDevices::quartz(type = "pdf", file = file, width = width, height = height, bg = "white")
+  } else {
+    grDevices::cairo_pdf(file, width = width, height = height)
+  }
+}
+
+# Save a ggplot as <stem>.pdf (fig_pdf) and <stem>.png
 save_pdf_png <- function(p, stem, width, height) {
-  ggplot2::ggsave(paste0(stem, ".pdf"), plot = p, device = cairo_pdf, width = width, height = height,
+  ggplot2::ggsave(paste0(stem, ".pdf"), plot = p, device = fig_pdf, width = width, height = height,
                   limitsize = FALSE)
   ggplot2::ggsave(paste0(stem, ".png"), plot = p, width = width, height = height, dpi = 300,
                   limitsize = FALSE)
