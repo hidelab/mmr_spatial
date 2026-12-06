@@ -21,7 +21,7 @@
 #   expected fraction of graph links reaching tumor), expected from random
 #   non-tumor cells; grey bar = 95% null range; stars = FDR across samples.
 # Figures AuxD / AuxE: colocalization score with tumor cells, DKO vs sgNT, for
-#   Ccr7+ DCs and Cxcl16+ macrophages (as Figure 7g; re-styled from 20_01's
+#   Ccr7+ DCs and Cxcl16+ macrophages (as Figure 7h; re-styled from 20_01's
 #   condition_DKOvsWT_colocalization_Tumor). P_adj = sample-level binomial GLMM,
 #   BH across the myeloid family of 20_01's PAIRS. Common y range.
 # Figure AuxF: volcano of DKO vs WT pseudobulk DESeq2 in the Tumor Core domain
@@ -295,7 +295,7 @@ write.csv(t_ac[order(t_ac$sample), ], file.path(TAB_DIR, "TableAuxC_Ccr7DC_tumor
           row.names = FALSE)
 
 # ==============================================================================
-# 4. Figures AuxD / AuxE — colocalization with tumor, DKO vs sgNT (as 7g)
+# 4. Figures AuxD / AuxE — colocalization with tumor, DKO vs sgNT (as 7h)
 # ==============================================================================
 FDE_WIDTH  <- 1.75
 FDE_HEIGHT <- 1.9

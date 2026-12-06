@@ -79,7 +79,7 @@ DOMAIN_DISPLAY <- c("Tumor Core" = "Tumor Core", "Immune Engulfing" = "Immune Sh
                     "Stroma" = "Distal Stroma", "Mammary Glands" = "Normal Mammary")
 stopifnot(setequal(names(DOMAIN_DISPLAY), DOMAIN_NAMES))
 disp_domain <- function(x) unname(ifelse(x %in% names(DOMAIN_DISPLAY), DOMAIN_DISPLAY[x], x))
-# Display names of cell types in figures (data labels unchanged; tables keep them)
+# Display names of cell types in figures and tables (data labels unchanged)
 CELLTYPE_DISPLAY <- c("Macrophage (Cxcl16+)" = "Mac01 (FcR+, ISG+)",
                       "Macrophage (Arg1+)"   = "Mac02 (Arg1+, Mmp9+)",
                       "Macrophage (Mrc1+)"   = "Mac03 (Mrc1+, Ccl8+)")
@@ -246,7 +246,7 @@ cat(sprintf("Figure Sb: %.2f x %.2f in; order %s\n", FSA_WIDTH, FSA_HEIGHT,
 t_sa <- data.frame(cell_id   = sa$cell_id,
                    sample    = as.character(sa$sample),
                    condition = as.character(sa$condition),
-                   cell_type = as.character(sa$celltype),
+                   cell_type = disp_celltype(as.character(sa$celltype)),
                    color_hex = unname(TIER1_COLORS[as.character(sa$celltype)]),
                    x_um      = round(sa$x, 2),
                    y_um      = round(sa$y, 2))
@@ -291,7 +291,7 @@ cat(sprintf("Figure Sc: %.1f x %.1f in, saved to %s\n", FSB_WIDTH, FSB_HEIGHT, F
 t_sb <- data.frame(sample     = sb_df$sample,
                    condition  = ifelse(sb_df$sample %in% WT_SAMPLES, REFERENCE_CONDITION,
                                        TEST_CONDITION),
-                   cell_type  = sb_df$celltype,
+                   cell_type  = disp_celltype(as.character(sb_df$celltype)),
                    n_cells    = sb_df$n,
                    percent    = sb_df$percent)
 t_sb <- t_sb[order(t_sb$sample, t_sb$cell_type), ]
@@ -364,7 +364,7 @@ save_pdf_png(p_scd, file.path(FIG_DIR, "FigureSd_domain_celltype_composition"),
 # Table Sd: cells and percentages per domain x condition x cell type, in figure order
 t_scd <- data.frame(domain            = disp_domain(as.character(dom_df$domain)),
                     condition         = as.character(dom_df$condition),
-                    cell_type         = as.character(dom_df$celltype),
+                    cell_type         = disp_celltype(as.character(dom_df$celltype)),
                     n_cells           = dom_df$n,
                     n_cells_domain    = dom_df$n_domain,
                     percent_of_domain = dom_df$percent)

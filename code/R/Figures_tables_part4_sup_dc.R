@@ -13,13 +13,13 @@
 #   expression min-max scaled per gene across the three subtypes, size = % of
 #   cells expressing (as Figure 7f).
 # Figure S-dc b: DKO vs WT colocalization of each DC subtype with tumor cells (as
-#   Figure 7g): y = per-sample log2 observed / expected fraction of the subtype's
+#   Figure 7h): y = per-sample log2 observed / expected fraction of the subtype's
 #   graph links that reach tumor (expected from random non-tumor cells), bar =
 #   condition mean; P_adj = 20_01's sample-level binomial GLMM, BH within 20_01's
 #   "myeloid" family. One plot, one y axis. Values read from 20_01's outputs
 #   (its current graph settings, run_parameters.txt).
 # Figure S-dc c: spatial maps, one row per DC subtype overlaid on tumor cells (as
-#   Figure 7h) x 7 columns (samples in Figure 7c's order: WT, DKO, by tumor-cell
+#   Figure 7g) x 7 columns (samples in Figure 7c's order: WT, DKO, by tumor-cell
 #   count); condition titles over the columns; one common square window, so the
 #   single scale bar applies to every map. Saved on white and on black.
 # Compiled figure (Figure_s_dc_compiled): a; b; c (white) on one page.
@@ -89,7 +89,7 @@ MAC_TYPES   <- c("DC (Ccr7+)", "cDC1", "pDC")
 MAC_DISPLAY <- setNames(c("Ccr7+ DC", "cDC1", "pDC"), MAC_TYPES)
 MAC_KEYS    <- setNames(c("Ccr7_DC", "cDC1", "pDC"), MAC_TYPES)  # 20_01 groups
 MAC_MAP_COLORS <- setNames(c("#8E24AA", "#D81B60", "#F57C00"), MAC_TYPES)
-TUMOR_MAP_COLOR <- "#1565C0"                        # as Figure 7h
+TUMOR_MAP_COLOR <- "#1565C0"                        # as Figure 7g
 
 # ==============================================================================
 # 1. Data
@@ -271,7 +271,7 @@ FSM_C_SCALEBAR_UM <- 500
 FSM_C_PAD        <- 1.03
 FSM_C_DPI        <- 300     # = PNG resolution
 FSM_C_PT_TUMOR   <- 1.0     # scattermore point sizes (pixels)
-FSM_C_PT_MAC     <- 2.2      # DCs are sparse: larger points (as CD8+ T in Figure 7h)
+FSM_C_PT_MAC     <- 2.2      # DCs are sparse: larger points (as CD8+ T in Figure 7g)
 FSM_C_CELLS_GREY <- c(white = "grey85", black = "grey30")
 FSM_C_TITLES <- setNames(c("'sgNT 4T1'",
                            "italic(Mlh1)^'−/−'*','~italic(Msh2)^'−/−'~'4T1'"),

@@ -11,13 +11,13 @@
 #   category labels horizontal above the genes. Colour = mean expression min-max scaled per
 #   gene across the three subtypes, size = % of cells expressing (as Figure 7f).
 # Figure S-mac b: DKO vs WT colocalization of each macrophage subtype with tumor
-#   cells (as Figure 7g): y = per-sample log2 observed / expected fraction of the
+#   cells (as Figure 7h): y = per-sample log2 observed / expected fraction of the
 #   subtype's graph links that reach tumor (expected from random non-tumor
 #   cells), bar = condition mean; P_adj = 20_01's sample-level binomial GLMM, BH
 #   within 20_01's "myeloid" family. One plot, one y axis. Values read from
 #   20_01's outputs (its current graph settings, run_parameters.txt).
 # Figure S-mac c: spatial maps, one row per macrophage subtype overlaid on tumor
-#   cells (as Figure 7h) x 7 columns (samples in Figure 7c's order: WT, DKO, by
+#   cells (as Figure 7g) x 7 columns (samples in Figure 7c's order: WT, DKO, by
 #   tumor-cell count); condition titles over the columns; one common square
 #   window, so the single scale bar applies to every map. Saved on white and on
 #   black.
@@ -87,7 +87,7 @@ MAC_TYPES   <- c("Macrophage (Cxcl16+)", "Macrophage (Arg1+)", "Macrophage (Mrc1
 MAC_DISPLAY <- setNames(c("Mac01 (FcR+, ISG+)", "Mac02 (Arg1+, Mmp9+)", "Mac03 (Mrc1+, Ccl8+)"), MAC_TYPES)
 MAC_KEYS    <- setNames(c("Cxcl16_macrophage", "Arg1_macrophage", "Mrc1_macrophage"), MAC_TYPES)  # 20_01 groups
 MAC_MAP_COLORS <- setNames(c("#00A087", "#2E7D32", "#8BC34A"), MAC_TYPES)
-TUMOR_MAP_COLOR <- "#1565C0"                        # as Figure 7h
+TUMOR_MAP_COLOR <- "#1565C0"                        # as Figure 7g
 
 # ==============================================================================
 # 1. Data

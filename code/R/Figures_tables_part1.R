@@ -21,14 +21,13 @@
 #   scale, so the single scale bar applies to every panel. Saved with a white and
 #   with a black background. (The Tier1 cell-type maps in the same layout,
 #   formerly 7a, are Figure Sb in Figures_tables_part2_sup.R.)
-# Figure 7 row 2 = 7d | (7e over 7g). (The cell-type composition of the
+# Figure 7 row 2 = (7d over 7g) | (7e over 7f over 7h). (The cell-type composition of the
 #   spatial domains, formerly 7d, is Figure Sd in Figures_tables_part2_sup.R.)
 # Figure 7d: pathways up in DKO in the Tumor Core, grouped into the three 12_*
 #   pathway modules with >= 3 such pathways (re-styled from 12's
 #   "Tumor Core_module_up_pathways_barplot"; formerly Figure Sf); each block has
 #   a bold group title above the module's common genes. Values read from 12's
 #   outputs.
-# Figure 7 row 3 = 7f | 7h.
 # Figure 7e: UMAPs of QC-pass CD8+ T cells, WT above DKO (condition and
 #   cell count under each), coloured by the res 0.5 clustering used downstream
 #   (03_01). Figure labels (CD8_FIG_LABEL) differ from 03_01's cluster numbers:
@@ -37,7 +36,7 @@
 #   (C4). Key underneath, one cluster per line with its cell count.
 # Figure 7f: dot plot of the 03_01 curated markers per CD8+ T cluster (as
 #   03_01's dotplot_curated_markers, genes on rows, legend underneath).
-# Figure 7g: DKO vs WT colocalization of CD8+ T C1, C2 and C3 with tumor cells,
+# Figure 7h: DKO vs WT colocalization of CD8+ T C1, C2 and C3 with tumor cells,
 #   one row of three sub-panels, as 20_01's
 #   condition_DKOvsWT_colocalization_Tumor. y = colocalization
 #   score: per-sample log2 observed/expected fraction of links to tumor (expected
@@ -45,21 +44,21 @@
 #   counts, offset logit(expected), random intercept per sample, LRT for
 #   condition), BH-adjusted across 20_01's pairwise comparisons of the same family
 #   (which still includes C4 = 03_01 C0 -> tumor, not shown). One y axis range for all three.
-#   20_01's neighbor graph: Delaunay triangulation, 2 hops, edges <= 100 um.
+#   20_01's neighbor graph (run 2026-12-02): k-nearest neighbors, k = 30, links <= 30 um.
 #   Values read from 20_01's outputs, not recomputed.
-# Figure 7h: spatial maps (saved on black and on white), 3 equal rows (CD8+ T C1, C2 and C3, each
+# Figure 7g: spatial maps (saved on black and on white), 3 equal rows (CD8+ T C1, C2 and C3, each
 #   overlaid on tumor cells) x 7 columns (all samples, in 7c's order, no sample
 #   names); one title over the sgNT columns ("sgNT 4T1") and one over the DKO
 #   columns ("Mlh1-/-, Msh2-/- 4T1"); one common window as 7c, so the single scale
 #   bar applies to every panel; the coloured row labels and the "Tumor" key next
 #   to the scale bar are the colour key (tumor blue, clusters as in 7e).
 # (The Tumor Core DEG volcano, formerly 7j, is Figure AuxF in figures_auxiliary.R.)
-# Figure 7 layout preview: all panels on one page (rows a|b|c, d|(e over g), f|h),
+# Figure 7 layout preview: all panels on one page (rows a|b|c, (d over g)|(e over f over h)),
 #   assembled from the panel PNGs; Figure7_layout_preview uses the black versions
-#   of the spatial panels (7c, 7h), Figure7_layout_preview_white the white ones.
+#   of the spatial panels (7c, 7g), Figure7_layout_preview_white the white ones.
 # Object names in the code (F7A_*, f7b_*, F7C_*, F7D_*, f7eh_*, f7i_*, f7j_*, ...)
 # keep the panel letters of earlier layouts (old 7a = cell-type maps, now Sb;
-# 7b -> 7a; 7j -> 7c; 7c-7d -> 7e-7f; 7e-h -> 7g (C0 dropped); 7i -> 7h;
+# 7b -> 7a; 7j -> 7c; 7c-7d -> 7e-7f; 7e-h -> 7h (C0 dropped); 7i -> 7g;
 # 7k -> AuxF); 7d uses content names (F7PW_*). File and table names use the
 # current letters.
 #
@@ -79,15 +78,15 @@
 #         output/figures/Figure7d_tumor_core_pathway_modules.{pdf,png}
 #         output/figures/Figure7e_CD8T_umap.{pdf,png}
 #         output/figures/Figure7f_CD8T_curated_markers.{pdf,png}
-#         output/figures/Figure7g_CD8T_tumor_colocalization.{pdf,png}
-#         output/figures/Figure7h_CD8T_clusters_tumor_spatial_maps_{white,black}.{pdf,png}
+#         output/figures/Figure7h_CD8T_tumor_colocalization.{pdf,png}
+#         output/figures/Figure7g_CD8T_clusters_tumor_spatial_maps_{white,black}.{pdf,png}
 #         output/figures/Figure7_layout_preview{,_white}.pdf
 #         output/figures/high-res compiled/Figure7_compiled_{white,black}.pdf
 #         output/tables/Table7a_immune_proportions_dirichlet.csv
 #         output/tables/Table7b_nonimmune_proportions_dirichlet.csv
 #         output/tables/Table7c_spatial_cells.csv (coordinates, cell type, domain, CD8+ T subtype)
-#         output/tables/Table7d_tumor_core_pathways.csv
-#         output/tables/Table7g_tumor_colocalization_glmm.csv
+#         output/tables/Table7d_tumor_core_pathways{,_full}.csv
+#         output/tables/Table7h_tumor_colocalization_glmm.csv
 
 library(Seurat)
 library(ggplot2)
@@ -107,7 +106,7 @@ DOMAIN_DISPLAY <- c("Tumor Core" = "Tumor Core", "Immune Engulfing" = "Immune Sh
                     "Stroma" = "Stroma", "Mammary Glands" = "Normal Mammary")
 stopifnot(setequal(names(DOMAIN_DISPLAY), DOMAIN_NAMES))
 disp_domain <- function(x) unname(ifelse(x %in% names(DOMAIN_DISPLAY), DOMAIN_DISPLAY[x], x))
-# Display names of cell types in figures (data labels unchanged; tables keep them)
+# Display names of cell types in figures and tables (data labels unchanged)
 CELLTYPE_DISPLAY <- c("Macrophage (Cxcl16+)" = "Mac01 (FcR+, ISG+)",
                       "Macrophage (Arg1+)"   = "Mac02 (Arg1+, Mmp9+)",
                       "Macrophage (Mrc1+)"   = "Mac03 (Mrc1+, Ccl8+)")
@@ -189,7 +188,7 @@ if (identical(GetAssayData(tcell, assay = "RNA", layer = "data"),
 tcell$cluster <- tc_assign$cluster[match(colnames(tcell), tc_assign$cell)]
 
 # ==============================================================================
-# 2. Spatial-map layout shared by Figure 7c (domains) and 7h (CD8+ T clusters);
+# 2. Spatial-map layout shared by Figure 7c (domains) and 7g (CD8+ T clusters);
 #    the Tier1 cell-type maps in this layout are Figure Sb (part 2)
 # ==============================================================================
 F7A_NCOL        <- 4      # panels per row (max samples per condition)
@@ -454,7 +453,7 @@ f7b_table <- function(d) {
   mean_prop <- tapply(d$prop$proportion, list(d$prop$celltype, d$prop$condition), mean)
   st <- d$stat[match(ct, d$stat$celltype), ]
   t <- data.frame(
-    cell_type        = ct,
+    cell_type        = disp_celltype(ct),
     mean_prop_WT     = mean_prop[ct, REFERENCE_CONDITION],
     mean_prop_DKO    = mean_prop[ct, TEST_CONDITION],
     coef_log_alpha   = st$estimate,
@@ -502,33 +501,28 @@ for (bg in names(BG_THEMES)) {
 }
 cat(sprintf("Figure 7c: %.1f x %.2f in\n", F7A_MAPS_W, f7j_height))
 
-# Table 7c: one row per cell, everything needed to redraw the spatial maps (7c, 7h)
-#   x_um, y_um     coordinates as plotted (µm, centred on each tissue's bounding box;
-#                  every panel uses the same square window, x and y in +/- plot_half_span_um;
-#                  as in 7h)
-#   y_shift_7c_um  added to y_um in 7c, where each tissue is moved to the top of its
-#                  window and each row's window ends under its tallest tissue
-#   cell_type      Tier1 cell type
+# Table 7c: one row per cell, everything needed to redraw the spatial maps (7c, 7g)
+#   x_um, y_um     coordinates as plotted in 7g (µm, centred on each tissue's bounding box)
+#   cell_type      Tier1 cell type, display name as in the figure
 #   spatial_domain merged BANKSY domain, display name as in the figure
-#   CD8T_subtype   figure label (C1-C4) of the QC-pass CD8+ T cells' 03_01 res 0.5
-#                  cluster (CD8T_cluster_0301, C0-C3); empty otherwise
+#   CD8T_subtype   figure label (C1-C4) of the QC-pass CD8+ T cells, with a marker to
+#                  tell the clusters apart (table only); empty otherwise
 # Rows in figure panel order (7c), then in plotting order (later rows drawn on top).
+T7C_SUBTYPE <- c(C1 = "C1 (Mki67+)", C2 = "C2 (Klrk1+)", C3 = "C3 (Prf1+)", C4 = "C4 (Mixed)")
 t7c_slots <- unlist(f7a_order, use.names = FALSE)
 t7c <- data.frame(
-  cell_id           = rownames(cells),
-  sample            = cells$sample,
-  condition         = cells$condition,
-  x_um              = round(cells$x, 2),
-  y_um              = round(cells$y, 2),
-  cell_type         = as.character(cells$celltype),
-  spatial_domain    = disp_domain(as.character(cells$domain)),
-  CD8T_subtype      = as.character(tc_assign$cluster[match(rownames(cells), tc_assign$cell)]),
-  CD8T_cluster_0301 = tc_assign$cluster_0301[match(rownames(cells), tc_assign$cell)],
-  plot_half_span_um = round(half_span, 2),
-  y_shift_7c_um     = round(unname(f7a_crop$shift[cells$sample]), 2)
+  cell_id        = rownames(cells),
+  sample         = cells$sample,
+  condition      = cells$condition,
+  x_um           = round(cells$x, 2),
+  y_um           = round(cells$y, 2),
+  cell_type      = disp_celltype(as.character(cells$celltype)),
+  spatial_domain = disp_domain(as.character(cells$domain)),
+  CD8T_subtype   = unname(T7C_SUBTYPE[as.character(tc_assign$cluster[match(rownames(cells),
+                                                                            tc_assign$cell)])])
 )
 t7c <- t7c[order(match(t7c$sample, t7c_slots), seq_len(nrow(t7c))), ]
-stopifnot(!anyNA(t7c[, setdiff(names(t7c), c("CD8T_subtype", "CD8T_cluster_0301"))]),
+stopifnot(!anyNA(t7c[, setdiff(names(t7c), "CD8T_subtype")]),
           sum(!is.na(t7c$CD8T_subtype)) == nrow(tc_assign))
 data.table::fwrite(t7c, file.path(TAB_DIR, "Table7c_spatial_cells.csv"), na = "")
 cat(sprintf("Table 7c: %d cells, %d CD8+ T with a subtype\n", nrow(t7c), sum(!is.na(t7c$CD8T_subtype))))
@@ -543,12 +537,36 @@ F7PW_GROUPS <- c("6"  = "Killer cell-mediated cytotoxicity",
                  "8"  = "T cell activation",
                  "14" = "IL2/IL15 signaling")
 F7PW_DOMAIN     <- "3"                   # Tumor Core (DOMAIN_NAMES)
-# Row 2 = 7d | a right column with 7e (UMAP) over 7g (colocalization)
-F7_RIGHT_W      <- 2.8                   # in, right column of row 2 (7e, 7g)
+# Row 2 = left column 7d over 7g (spatial maps) | right column 7e (UMAP) over 7f
+# (curated markers) over 7h (colocalization). The right column sets the height;
+# 7d takes what the maps leave of it.
+F7_RIGHT_W      <- 2.8                   # in, right column (7e, 7f, 7h)
 F7_E_H          <- 1.3                   # in, 7e height
-F7_G_H          <- 1.5                   # in, 7g height
-F7PW_WIDTH      <- PAGE_WIDTH - F7_RIGHT_W - 0.05   # in, 7d, left of the column
-F7PW_HEIGHT     <- F7_E_H + 0.05 + F7_G_H           # in, row 2 height
+F7_F_H          <- 2.9                   # in, 7f height
+F7_H_H          <- 1.5                   # in, 7h height
+F7_RIGHT_H      <- F7_E_H + F7_F_H + F7_H_H + 2 * 0.05   # in, row 2 height
+F7PW_WIDTH      <- PAGE_WIDTH - F7_RIGHT_W - 0.05   # in, 7d and 7g, left of the column
+# 7g map geometry (used in section 8)
+F7I_SAMPLES     <- unlist(f7a_order, use.names = FALSE)
+F7I_CLUSTERS    <- c("C1", "C2", "C3")
+F7I_ROWS        <- paste("CD8+ T", F7I_CLUSTERS)   # each cluster row overlaid on tumor
+F7I_LABEL_W     <- 0.2   # in, row-label column
+F7I_TITLE_H     <- 0.2   # in, condition-title row
+F7I_SCALEBAR_H  <- 0.14  # in, scale-bar row
+F7I_GAP_IN      <- 0.04  # in, space between neighbouring tissues
+F7I_MAPS_W      <- F7PW_WIDTH - F7I_LABEL_W   # in, all map columns; under 7d
+F7I_WIDTH       <- F7I_LABEL_W + F7I_MAPS_W
+f7i_halfw <- tapply(abs(cells$x), cells$sample, max)[F7I_SAMPLES]   # µm, per sample
+f7i_halfh <- max(abs(cells$y[cells$sample %in% F7I_SAMPLES]))       # µm, tallest tissue
+f7i_in_per_um <- (F7I_MAPS_W - length(F7I_SAMPLES) * F7I_GAP_IN) / sum(2 * f7i_halfw)
+f7i_pad_um <- F7I_GAP_IN / 2 / f7i_in_per_um                        # half a gap, in µm
+f7i_xlim  <- lapply(f7i_halfw + f7i_pad_um, function(h) c(-h, h))   # per sample
+f7i_ylim  <- c(-1, 1) * (f7i_halfh + f7i_pad_um)
+f7i_col_in <- 2 * (f7i_halfw + f7i_pad_um) * f7i_in_per_um          # in, column widths (sum F7I_MAPS_W)
+F7I_ROW_IN <- diff(f7i_ylim) * f7i_in_per_um                        # in, map row height
+f7i_height <- F7I_TITLE_H + length(F7I_ROWS) * F7I_ROW_IN + F7I_SCALEBAR_H
+
+F7PW_HEIGHT     <- F7_RIGHT_H - 0.05 - f7i_height  # in, 7d: the left column ends with 7h
 F7PW_NAME_CHARS <- 60                    # pathway-name line length (all names fit one line)
 F7PW_CUT_CHARS  <- 44                    # where the one very long KEGG name is cut
 F7PW_BOX_W      <- 1.75                  # in, group title + common-genes box column
@@ -643,21 +661,27 @@ t7e <- do.call(rbind, lapply(names(F7PW_GROUPS), function(mod) {
   d <- pw_up[pw_up$module == as.integer(mod), ]
   d <- d[order(d$P.Value), ]
   data.frame(group = F7PW_GROUPS[[mod]], module = as.integer(mod), pathway = d$display_name,
-             standard_name = d$standard_name, logFC_DKO_vs_WT = d$logFC, t = d$t,
+             standard_name = d$standard_name, effect_size = d$logFC, t = d$t,
              P = d$P.Value, P_adj_BH = d$adj.P.Val,
              common_genes = gsub(";", ", ", pws$core_genes[pws$module == as.integer(mod)]))
 }))
+names(t7e)[names(t7e) == "effect_size"] <- "effect size DKOvsWT"
 write.csv(t7e, file.path(TAB_DIR, "Table7d_tumor_core_pathways.csv"), row.names = FALSE)
+# Table 7d (full): every tested pathway, a verbatim copy of 12_*'s Tumor Core_diffPathways.csv
+#   with only the logFC column renamed
+t7d_full <- readLines(file.path(PATH_DIR, "Tumor Core_diffPathways.csv"))
+t7d_full[1] <- sub(',"logFC",', ',"effect size DKOvsWT",', t7d_full[1], fixed = TRUE)
+stopifnot(grepl('"effect size DKOvsWT"', t7d_full[1], fixed = TRUE))
+writeLines(t7d_full, file.path(TAB_DIR, "Table7d_tumor_core_pathways_full.csv"))
 cat(sprintf("Figure 7d: %d pathways in %d groups, %.2f x %.2f in\n", nrow(t7e),
             length(F7PW_GROUPS), F7PW_WIDTH, F7PW_HEIGHT))
 
 # ==============================================================================
 # 6. Figure 7e — CD8+ T cell UMAP; Figure 7f — curated markers dot plot
 # ==============================================================================
-# 7e and 7g are stacked right of 7d (row 2); row 3 = 7f | 7h, F7_ROW4_H tall
-F7_ROW4_H  <- 2.9                    # in, row 3 height (set by 7f)
-F7D_WIDTH  <- 2.3                    # genes down (category labels left), clusters across; legend underneath
-F7D_HEIGHT <- F7_ROW4_H
+# 7e, 7f and 7h form the right column of row 2 (sizes set in section 5)
+F7D_WIDTH  <- F7_RIGHT_W             # genes down (category labels left), clusters across; legend underneath
+F7D_HEIGHT <- F7_F_H
 F7C_KEY_W  <- 1.15                   # in, key right of the UMAPs
 F7C_SIZE   <- (F7_RIGHT_W - F7C_KEY_W) / 2   # in, width of each UMAP
 F7C_WIDTH  <- 2 * F7C_SIZE + F7C_KEY_W   # WT | DKO | key
@@ -685,7 +709,7 @@ F7D_MARKERS <- intersect(unlist(F7D_CATEGORIES, use.names = FALSE), rownames(tce
 F7D_GENE_CAT <- setNames(rep(names(F7D_CATEGORIES), lengths(F7D_CATEGORIES)),
                          unlist(F7D_CATEGORIES, use.names = FALSE))[F7D_MARKERS]
 
-# CD8+ T cluster colours for 7e and 7h
+# CD8+ T cluster colours for 7e and 7g
 F7C_COLORS <- c(C1 = "#8A2BE2",   # vivid purple   (03_01 C3)
                 C2 = "#A32638",   # dark red       (03_01 C2)
                 C3 = "#F46D43",   # orange-red     (03_01 C1)
@@ -815,12 +839,12 @@ cat(sprintf("Figure 7e: %.2f in wide (WT over DKO); 7f: %.2f x %.2f in; %d CD8+ 
             paste(names(table(tc_assign$cluster)), table(tc_assign$cluster), sep = "=", collapse = ", ")))
 
 # ==============================================================================
-# 7. Figure 7g — DKO vs WT colocalization of CD8+ T C1 / C2 / C3 with tumor
+# 7. Figure 7h — DKO vs WT colocalization of CD8+ T C1 / C2 / C3 with tumor
 # ==============================================================================
 F7EH_SUBTYPES <- c(C1 = "3", C2 = "2", C3 = "1")   # figure label = 03_01 res 0.5 cluster, left to right
 F7EH_TARGET   <- "Tumor"
 F7EH_WIDTH    <- F7_RIGHT_W                     # under 7e, right of 7d
-F7EH_HEIGHT   <- F7_G_H
+F7EH_HEIGHT   <- F7_H_H
 
 COLOC_DIR <- file.path(PROJECT_DIR, "output", "R", "20_cell_cell_colocalization")
 
@@ -883,13 +907,13 @@ f7eh <- ggplot(f7eh_df, aes(condition, log2_enrich_vs_random)) +
         strip.text = element_text(size = FIG_TITLE_PT, colour = "black", margin = margin(b = 4)),
         panel.spacing.x = unit(4, "pt"),
         plot.margin = margin(1, 3, 3, 3))    # panel letter on the strip line, left of the strips
-save_pdf_png(f7eh, file.path(FIG_DIR, "Figure7g_CD8T_tumor_colocalization"),
+save_pdf_png(f7eh, file.path(FIG_DIR, "Figure7h_CD8T_tumor_colocalization"),
              width = F7EH_WIDTH, height = F7EH_HEIGHT)
 
-# Table 7g: sample-level GLMM behind the P values in 7g
+# Table 7h: sample-level GLMM behind the P values in 7h
 t7eh <- do.call(rbind, lapply(names(F7EH_SUBTYPES), function(panel) {
   g <- coloc[[panel]]$glmm
-  data.frame(panel = "7g",
+  data.frame(panel = "7h",
              subtype = paste("CD8+ T", panel),                 # figure label
              subtype_0301 = g$focal,                           # 03_01 res 0.5 cluster (20_01 group)
              target = g$target,
@@ -908,21 +932,18 @@ t7eh <- do.call(rbind, lapply(names(F7EH_SUBTYPES), function(panel) {
              n_samples_DKO = g$n_samples_DKO,
              n_cells_subtype = sum(coloc[[panel]]$samples$n_focal))
 }))
-write.csv(t7eh, file.path(TAB_DIR, "Table7g_tumor_colocalization_glmm.csv"), row.names = FALSE)
-cat("Figure 7g sample-level GLMM:\n")
+write.csv(t7eh, file.path(TAB_DIR, "Table7h_tumor_colocalization_glmm.csv"), row.names = FALSE)
+cat("Figure 7h sample-level GLMM:\n")
 print(t7eh[, c("panel", "subtype", "log_odds_DKO_vs_WT", "se", "P_LRT", "P_adj_BH")], row.names = FALSE)
 
 # ==============================================================================
-# 8. Figure 7h — spatial maps of all samples: CD8+ T C1 / C2 / C3 over tumor
+# 8. Figure 7g — spatial maps of all samples: CD8+ T C1 / C2 / C3 over tumor
 # ==============================================================================
 # 3 equal rows x 7 columns (samples in 7c's order: WT by tumor count, then DKO).
 # Cells centred on each tissue's bounding box (as 7c); each column is as wide as
 # its tissue (plus F7I_GAP_IN), each row as tall as the tallest tissue, all at
 # one µm per inch (filling the panel width), so one scale bar, under the first
 # column, applies to all.
-F7I_SAMPLES     <- unlist(f7a_order, use.names = FALSE)
-F7I_CLUSTERS    <- c("C1", "C2", "C3")
-F7I_ROWS        <- paste("CD8+ T", F7I_CLUSTERS)   # each cluster row overlaid on tumor
 # Titles over the sample columns of each condition (plotmath)
 F7I_GROUP_TITLES <- setNames(c("'sgNT 4T1'",
                                "italic(Mlh1)^'\u2212/\u2212'*','~italic(Msh2)^'\u2212/\u2212'~'4T1'"),
@@ -932,28 +953,13 @@ F7I_COLORS      <- c("Tumor" = "#1565C0",
 F7I_ROW_COLORS  <- F7I_COLORS
 F7I_PTSIZE      <- c("Tumor" = 1.0, setNames(rep(2.2, length(F7I_CLUSTERS)), paste("CD8+ T", F7I_CLUSTERS)))
 F7I_DPI         <- 300   # = PNG resolution, so sparse T-cell points are not thinned by downscaling
-F7I_LABEL_W     <- 0.2   # in, row-label column
-F7I_TITLE_H     <- 0.2   # in, condition-title row
-F7I_SCALEBAR_H  <- 0.14  # in, scale-bar row
 F7I_SCALEBAR_UM <- 500
-F7I_GAP_IN      <- 0.04  # in, space between neighbouring tissues
-F7I_MAPS_W      <- PAGE_WIDTH - F7D_WIDTH - 0.05 - F7I_LABEL_W   # in, all map columns; right of 7f
-F7I_WIDTH       <- F7I_LABEL_W + F7I_MAPS_W
-f7i_halfw <- tapply(abs(cells$x), cells$sample, max)[F7I_SAMPLES]   # µm, per sample
-f7i_halfh <- max(abs(cells$y[cells$sample %in% F7I_SAMPLES]))       # µm, tallest tissue
-f7i_in_per_um <- (F7I_MAPS_W - length(F7I_SAMPLES) * F7I_GAP_IN) / sum(2 * f7i_halfw)
-f7i_pad_um <- F7I_GAP_IN / 2 / f7i_in_per_um                        # half a gap, in µm
-f7i_xlim  <- lapply(f7i_halfw + f7i_pad_um, function(h) c(-h, h))   # per sample
-f7i_ylim  <- c(-1, 1) * (f7i_halfh + f7i_pad_um)
-f7i_col_in <- 2 * (f7i_halfw + f7i_pad_um) * f7i_in_per_um          # in, column widths (sum F7I_MAPS_W)
-F7I_ROW_IN <- diff(f7i_ylim) * f7i_in_per_um                        # in, map row height
-f7i_height <- F7I_TITLE_H + length(F7I_ROWS) * F7I_ROW_IN + F7I_SCALEBAR_H
-
+# (map geometry, F7I_LABEL_W ... f7i_height, is set with the row-2 layout in section 5)
 # Populations as in 20_01: Tier1 tumor; QC-pass CD8+ T cells by res 0.5 cluster
 tc_cl_map <- as.character(tc_assign$cluster[match(rownames(cells), tc_assign$cell)])
 cells$pop_map <- ifelse(cells$celltype == "Tumor", "Tumor",
                       ifelse(tc_cl_map %in% F7I_CLUSTERS, paste("CD8+ T", tc_cl_map), NA))
-cat("Figure 7h cells per sample:\n")
+cat("Figure 7g cells per sample:\n")
 print(table(factor(cells$sample, levels = F7I_SAMPLES), cells$pop_map))
 
 F7I_CELLS_GREY <- c(black = "grey30", white = "grey85")   # all other cells, per background
@@ -1027,31 +1033,30 @@ f7i_figure <- function(bg) {
     theme(plot.background = element_rect(fill = style$bg, colour = NA))
 }
 for (bg in names(BG_THEMES))
-  save_pdf_png(f7i_figure(bg), file.path(FIG_DIR, paste0("Figure7h_CD8T_clusters_tumor_spatial_maps_", bg)),
+  save_pdf_png(f7i_figure(bg), file.path(FIG_DIR, paste0("Figure7g_CD8T_clusters_tumor_spatial_maps_", bg)),
                width = F7I_WIDTH, height = f7i_height)
-cat(sprintf("Figure 7h: %.2f x %.2f in, map rows %.2f in, columns %s in\n", F7I_WIDTH, f7i_height,
+cat(sprintf("Figure 7g: %.2f x %.2f in, map rows %.2f in, columns %s in\n", F7I_WIDTH, f7i_height,
             F7I_ROW_IN, paste(sprintf("%.2f", f7i_col_in), collapse = ", ")))
 
 # ==============================================================================
 # 9. Figure 7 layout preview — panel PNGs placed on one page at their own sizes
 # ==============================================================================
-# Two previews: spatial panels (7c, 7h) on black (Figure7_layout_preview) and all
+# Two previews: spatial panels (7c, 7g) on black (Figure7_layout_preview) and all
 # white (Figure7_layout_preview_white); "%s" in a file name = the background
 F7_ROWS <- list(   # rows of columns; a column's panels are stacked top to bottom
   list(c(a = "Figure7ab_celltype_proportions"), c(c = "Figure7c_spatial_domains_%s")),
-  list(c(d = "Figure7d_tumor_core_pathway_modules"),
-       c(e = "Figure7e_CD8T_umap", g = "Figure7g_CD8T_tumor_colocalization")),
-  list(c(f = "Figure7f_CD8T_curated_markers"), c(h = "Figure7h_CD8T_clusters_tumor_spatial_maps_%s")))
-F7_DARK   <- c("c", "h")                   # spatial panels: white letters in the black preview
+  list(c(d = "Figure7d_tumor_core_pathway_modules", g = "Figure7g_CD8T_clusters_tumor_spatial_maps_%s"),
+       c(e = "Figure7e_CD8T_umap", f = "Figure7f_CD8T_curated_markers", h = "Figure7h_CD8T_tumor_colocalization")))
+F7_DARK   <- c("c", "g")                   # spatial panels: white letters in the black preview
 # Second letters inside two-panel files, at (x, y) fractions of the file's size
 F7_EXTRA  <- list(a = list(b = c(F7B_B_X, 0)))
 # Page: F7_PAGE_MM, figure centred on it (side margins F7_SIDE_MARGIN; the rest
 # of the height split between top and bottom margin)
 F7_PAGE_IN <- F7_PAGE_MM / 25.4
 F7_GAP    <- 0.05                          # in, between rows and panels
-# Rows 2 and 3 pulled up into the white space under the row above (7a/7b's
-# rotated labels end above their box; 7d-7g end above row 2's height), in
-F7_ROW_PULL <- c(0, 0.13, 0.05)
+# Row 2 pulled up into the white space under row 1 (7a/7b's rotated labels end
+# above their box), in
+F7_ROW_PULL <- c(0, 0.13)
 
 img_in <- function(m) c(w = ncol(m), h = nrow(m)) / 300    # save_pdf_png writes 300 dpi
 col_w <- function(col) max(sapply(col, function(m) img_in(m)[["w"]]))
@@ -1113,18 +1118,19 @@ dir.create(HIRES_DIR, recursive = TRUE, showWarnings = FALSE)
 
 f7_hires <- function(bg) {
   y2 <- F7_ROW1_H + F7_GAP - F7_ROW_PULL[2]                 # top of row 2 (7d)
-  x_r <- F7PW_WIDTH + F7_GAP                                # right column of row 2 (7e over 7g)
-  y4 <- y2 + max(F7PW_HEIGHT, F7C_HEIGHT + F7_GAP + F7EH_HEIGHT) + F7_GAP - F7_ROW_PULL[3]   # row 3 (7f | 7h)
+  x_r <- F7PW_WIDTH + F7_GAP                                # right column of row 2 (7e, 7f, 7h)
+  y_f <- y2 + F7C_HEIGHT + F7_GAP                           # 7f
+  y_h <- y_f + F7D_HEIGHT + F7_GAP                          # 7h
+  y_g <- y2 + F7PW_HEIGHT + F7_GAP                          # 7g, under 7d
   boxes <- list(   # letter, plot, x, y (top-left, from page top), w, h, on black
     list("a", f7ab, 0, 0, F7B_WIDTH, F7B_HEIGHT, FALSE),
     list("c", f7c_maps[[bg]], F7B_WIDTH + F7_GAP, 0, F7A_MAPS_W, f7j_height, bg == "black"),
     list("d", f7pw, 0, y2, F7PW_WIDTH, F7PW_HEIGHT, FALSE),
     list("e", f7c, x_r, y2, F7C_WIDTH, F7C_HEIGHT, FALSE),
-    list("g", f7eh, x_r, y2 + F7C_HEIGHT + F7_GAP, F7EH_WIDTH, F7EH_HEIGHT, FALSE),
-    list("f", f7d, 0, y4, F7D_WIDTH, F7D_HEIGHT, FALSE),
-    list("h", f7i_figure(bg), F7D_WIDTH + F7_GAP, y4 + (F7_ROW4_H - f7i_height) / 2,   # centred beside 7f
-         F7I_WIDTH, f7i_height, bg == "black"))
-  fig_h  <- y4 + max(F7_ROW4_H, f7i_height)
+    list("f", f7d, x_r, y_f, F7D_WIDTH, F7D_HEIGHT, FALSE),
+    list("h", f7eh, x_r, y_h, F7EH_WIDTH, F7EH_HEIGHT, FALSE),
+    list("g", f7i_figure(bg), 0, y_g, F7I_WIDTH, f7i_height, bg == "black"))
+  fig_h  <- max(y_h + F7EH_HEIGHT, y_g + f7i_height)
   page_w <- F7_PAGE_IN[["w"]]
   page_h <- F7_PAGE_IN[["h"]]
   m_x <- (page_w - PAGE_WIDTH) / 2
