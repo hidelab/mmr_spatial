@@ -22,6 +22,11 @@ SEURAT_RDS <- file.path(PROJECT_DIR, "output", "R", "DKO_Tier1_seurat.rds")
 # Generated in: 01_data_import.R (saved)
 # Used in: 02_01 (loaded), 03, 04, 05, 06 (loaded)
 
+FIGDATA_DIR <- file.path(PROJECT_DIR, "output", "R", "figure_data")
+# Generated in: Figures_tables_part0_dataprep.R (slim cell table and Seurat
+#   subsets, copies of the small upstream outputs)
+# Used in: Figures_tables_part1 to part4 (their only data source)
+
 # Pathway databases
 MSIGDB_PATHWAYS <- file.path(PROJECT_DIR, "input", "MSigDBPathGeneTab2024.RDS")
 MSIGDB_NAMES    <- file.path(PROJECT_DIR, "input", "MSigDB_display_names_v2024.csv")

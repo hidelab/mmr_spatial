@@ -48,8 +48,11 @@
 # earlier layouts (si/FSI_/FSC_/p_sc = Se; FSCD_* = Sd); file and table names use
 # the current letters.
 #
-# Input:  output/R/DKO_banksy_merged.rds (Tier1_celltype, sample, condition,
-#         banksy_domain_name, "spatial" reduction in µm)
+# Input:  (all inputs are read from FIGDATA_DIR = output/R/figure_data, written by
+#         Figures_tables_part0_dataprep.R from the files below)
+#         output/R/DKO_banksy_merged.rds (Tier1_celltype, sample, condition,
+#         banksy_domain_name, "spatial" reduction in µm; as part 0's
+#         fig_cells.rds and fig_cd8.rds)
 #         output/R/15_tumor_trajectory_working/CD8pos_T/trajectory_heatmap_data_pseudobulk_nb.rds
 # Output: output/figures/FigureSb_spatial_celltypes_{white,black}.{pdf,png}
 #         output/figures/FigureSc_celltype_percentages_per_sample.{pdf,png}
@@ -124,30 +127,33 @@ theme_fig <- function() {
 # ==============================================================================
 # 1. Data
 # ==============================================================================
-seu <- readRDS(file.path(PROJECT_DIR, "output", "R", "DKO_banksy_merged.rds"))
+# All cells (fig_cells.rds) and the CD8+ T Seurat subset (fig_cd8.rds), from part 0
+fig_cells <- readRDS(file.path(FIGDATA_DIR, "fig_cells.rds"))
 
 meta <- data.frame(
-  sample    = factor(as.character(seu$sample), levels = names(SAMPLE_COLORS)),
-  condition = factor(as.character(seu$condition), levels = c(REFERENCE_CONDITION, TEST_CONDITION)),
-  celltype  = factor(as.character(seu$Tier1_celltype), levels = TIER1_ORDER),
-  domain    = factor(as.character(seu$banksy_domain_name), levels = DOMAIN_ORDER),
-  x         = Embeddings(seu, "spatial")[, 1],   # µm (Figure Sb)
-  y         = Embeddings(seu, "spatial")[, 2]
+  sample    = factor(fig_cells$sample, levels = names(SAMPLE_COLORS)),
+  condition = factor(fig_cells$condition, levels = c(REFERENCE_CONDITION, TEST_CONDITION)),
+  celltype  = factor(fig_cells$Tier1_celltype, levels = TIER1_ORDER),
+  domain    = factor(fig_cells$banksy_domain_name, levels = DOMAIN_ORDER),
+  x         = fig_cells$x,   # µm (Figure Sb)
+  y         = fig_cells$y,
+  row.names = fig_cells$cell
 )
 stopifnot(!anyNA(meta))
 
 # CD8+ T cells of 15_04's trajectory (Figure Se): Tier1 "CD8+ T" passing the
 # cell QC; log-normalized as in 03_01 (only if "data" holds raw counts)
-cd8_cells <- colnames(seu)[seu$Tier1_celltype == "CD8+ T" &
-                             seu$total_counts >= MIN_TOTAL_COUNTS &
-                             seu$n_genes_by_counts >= MIN_GENES_DETECTED]
-DefaultAssay(seu) <- "RNA"
-cd8 <- DietSeurat(subset(seu, cells = cd8_cells), assays = "RNA", dimreducs = NULL)
+cd8_cells <- fig_cells$cell[fig_cells$Tier1_celltype == "CD8+ T" &
+                              fig_cells$total_counts >= MIN_TOTAL_COUNTS &
+                              fig_cells$n_genes_by_counts >= MIN_GENES_DETECTED]
+fig_cd8 <- readRDS(file.path(FIGDATA_DIR, "fig_cd8.rds"))
+stopifnot(all(cd8_cells %in% colnames(fig_cd8)))
+cd8 <- subset(fig_cd8, cells = cd8_cells)
 if (identical(GetAssayData(cd8, assay = "RNA", layer = "data"),
               GetAssayData(cd8, assay = "RNA", layer = "counts"))) {
   cd8 <- NormalizeData(cd8, assay = "RNA")
 }
-rm(seu); invisible(gc())
+rm(fig_cd8, fig_cells); invisible(gc())
 
 # ==============================================================================
 # 2. Figure Sb — spatial cell-type maps (formerly Figure 7a)
@@ -402,7 +408,7 @@ FSI_OTHER     <- "Other"
 FSI_CELLTYPE  <- "CD8pos_T"          # 15_04 cell-type folder
 FSI_MODEL     <- "pseudobulk_nb"     # 15_04 GAM spec
 
-TRAJ_DIR <- file.path(PROJECT_DIR, "output", "R", "15_tumor_trajectory_working")
+TRAJ_DIR <- file.path(FIGDATA_DIR, "15_tumor_trajectory_working")
 si <- readRDS(file.path(TRAJ_DIR, FSI_CELLTYPE,
                         sprintf("trajectory_heatmap_data_%s.rds", FSI_MODEL)))
 stopifnot(!anyDuplicated(unlist(FSI_CATEGORIES)))

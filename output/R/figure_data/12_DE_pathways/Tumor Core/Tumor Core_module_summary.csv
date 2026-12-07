@@ -1,0 +1,124 @@
+"module","module_label","module_size","n_significant","n_up","n_down","min_adj_P","mean_logFC","mean_within_similarity","n_core_genes","core_genes"
+1,"M1: (Reactome) Cell Cycle",37,35,0,35,0.0108313402469707,-1.69864681342722,0.825985774890966,25,"Rpa1;Rpa2;Rfc3;Rfc4;Rfc5;Rfc2;Pold3;Pold1;Pold2;Pold4;Rfc1;Lig1;Rbx1;Exo1;Sem1;Mlh1;Msh2;Msh6;Pms2;Msh3;Psmb10;Psmb9;Rad23a;Polr2l;Cul1"
+2,"M2: (WikiPathways) Pleural mesothelioma",34,0,0,0,0.320113492624885,0.137864958600692,0.569042624916734,0,NA
+3,"M3: (KEGG) Pathways in cancer",24,0,0,0,0.458068179595585,-0.175289143957265,0.545112167319455,0,NA
+4,"M4: (Reactome) SARS-CoV Infections",23,0,0,0,0.309317279648411,0.303332341700857,0.507949190723991,0,NA
+5,"M5: (Reactome) Cytokine Signaling in Immune system",20,0,0,0,0.413221082543664,-0.03907808582424,0.547528469324651,0,NA
+6,"M6: (KEGG) Natural killer cell mediated cytotoxicity",16,7,7,0,0.0108313402469707,0.892922833567923,0.568498026229004,20,"Syk;Vav2;Lat;Vav3;Sos1;Vav1;Lcp2;Fyn;Lck;Raf1;Fcer1g;Nfatc2;Nfatc1;Klrd1;Klrk1;Ptpn6;Ptpn11;Ptprc;Sos2;Fcgr4"
+7,"M7: (KEGG) TGF-beta signaling pathway",15,0,0,0,0.119336023606277,-0.61159456782279,0.503628713378218,0,NA
+8,"M8: (KEGG) T cell receptor signaling pathway",15,7,7,0,0.0140768531686353,0.966432585087512,0.59643831425344,22,"Lck;Cd3d;Cd3e;Zap70;Cd247;Ptpn6;Fyn;Lat;Lcp2;Vav1;Cd8a;Cd4;Nfkb1;Pdcd1;Ptpn11;Cd8b1;Ptprc;Sos1;Nfatc2;Cd80;Cd274;Pdcd1lg2"
+9,"M9: (WikiPathways) ErbB signaling",15,0,0,0,0.382397895917818,0.089616009361692,0.521374768530894,0,NA
+10,"M10: (BioCarta) HIV-I Nef: negative effector of Fas and TNF",14,1,1,0,0.0806715030660271,0.135584823062638,0.55293670472214,0,NA
+11,"M11: (KEGG) Cytokine-cytokine receptor interaction",11,2,2,0,0.0223378779075522,0.457151825946394,0.61542390872526,6,"Il2ra;Il2rb;Il2rg;Il7r;Il15ra;Il21r"
+12,"M12: (Reactome) Signaling by GPCR",11,1,1,0,0.0382962072646607,0.302639643422046,0.783903054095036,0,NA
+13,"M13: (WikiPathways) Selenium micronutrient network",11,0,0,0,0.421131606133636,0.076314591329912,0.52628724810543,0,NA
+14,"M14: (WikiPathways) IL2 signaling",10,8,8,0,0.0205179111817237,1.03702459085562,0.53575041516218,21,"Sos1;Il2ra;Il2rb;Il2rg;Il2;Ptpn11;Bcl2;Syk;Lck;Raf1;Fyn;Ptpn6;Csf2rb2;Il5ra;Rps6kb1;Ptk2b;Ccnd2;Csf2;Fasl;Mapk8;Vav1"
+15,"M15: (Reactome) Signaling by NOTCH4",10,0,0,0,0.188238133255281,-0.243218545183172,0.57167925756161,0,NA
+16,"M16: (Reactome) Toll-like Receptor Cascades",10,0,0,0,0.374092699363227,0.266377947298693,0.611500155617803,0,NA
+17,"M17: (KEGG) Renal cell carcinoma",7,0,0,0,0.532913912874369,-0.14959449268984,0.696598639455782,0,NA
+18,"M18: (Reactome) Interleukin-1 family signaling",7,0,0,0,0.505710454563793,-0.26378208411262,0.614840061898885,0,NA
+19,"M19: (PID) IL12-mediated signaling events",6,0,0,0,0.165801449155301,0.428609571354331,0.570973601561837,0,NA
+20,"M20: (WikiPathways) Allograft rejection",6,0,0,0,0.185888892320368,0.278021898243837,0.652997002997003,0,NA
+21,"M21: (Reactome) SMAD2/SMAD3:SMAD4 heterotrimer regulates transcription",5,0,0,0,0.42025009808373,-0.361550681829647,0.715037878787879,0,NA
+22,"M22: (Reactome) Purinergic signaling in leishmaniasis infection",5,0,0,0,0.532913912874369,0.290191087352094,0.562380011293055,0,NA
+23,"M23: (WikiPathways) Kit receptor signaling",5,2,2,0,0.0130265894490488,0.90471036505324,0.571058941058941,5,"Ptpn11;Ptpn6;Vav1;Fyn;Lck"
+24,"M24: (Reactome) Cellular Senescence",4,0,0,0,0.374092699363227,-0.191160747512457,0.493055555555556,0,NA
+25,"M25: (WikiPathways) Cardiac hypertrophic response",4,0,0,0,0.474744167327557,-0.0989794632952304,0.612044817927171,0,NA
+26,"M26: (WikiPathways) VEGFA-VEGFR2 signaling",4,0,0,0,0.119804722872168,0.64306136272418,0.621947496947497,0,NA
+27,"M27: (Reactome) p75 NTR receptor-mediated signalling",4,0,0,0,0.111443234746882,0.380724622667494,0.621527777777778,0,NA
+28,"M28: (Reactome) HIV Infection",4,0,0,0,0.445838028572834,0.21862543294839,0.7,0,NA
+29,"M29: (Reactome) Interferon Signaling",4,0,0,0,0.380077099724834,0.267703944474098,0.672222222222222,0,NA
+30,"M30: (PID) Glucocorticoid receptor regulatory network",3,0,0,0,0.171030317495993,-0.275139824107993,0.487179487179487,0,NA
+31,"M31: (WikiPathways) Extrafollicular and follicular B cell activation by SARS-CoV-2",3,0,0,0,0.682509656176804,0.0398354763696208,0.466666666666667,0,NA
+32,"M32: (KEGG) Hematopoietic cell lineage",3,0,0,0,0.122459366850711,-0.05706324186336,0.512820512820513,0,NA
+33,"M33: (KEGG) Cell adhesion molecules (CAMs)",3,1,1,0,0.0565427463099464,0.843814387970992,0.523056653491436,0,NA
+34,"M34: (Reactome) IL-6-type cytokine receptor ligand interactions",3,0,0,0,0.3917370563021,-0.438810803583416,0.979166666666667,0,NA
+35,"M35: (Reactome) Class I MHC mediated antigen processing & presentation",3,0,0,0,0.370127505887186,-0.467237786676824,0.777777777777778,0,NA
+36,"M36: (KEGG) Wnt signaling pathway",3,0,0,0,0.458068179595585,-0.314438010419548,0.606060606060606,0,NA
+37,"M37: (PID) Calcineurin-regulated NFAT-dependent transcription in lymphocytes",3,0,0,0,0.715923133500648,-0.228202844472509,0.666666666666667,0,NA
+38,"M38: (PID) Direct p53 effectors",3,0,0,0,0.421131606133636,-0.220153088713317,0.493506493506494,0,NA
+39,"M39: (Reactome) Hemostasis",3,1,1,0,0.0894865704625948,0.732642303573442,0.75,0,NA
+40,"M40: (Reactome) Extracellular matrix organization",3,0,0,0,0.119804722872168,0.522748367823679,0.722222222222222,0,NA
+41,"M41: (WikiPathways) Endoderm differentiation",3,0,0,0,0.201542455593913,-0.561674260828662,0.5625,0,NA
+42,"M42: (Reactome) Programmed Cell Death",3,0,0,0,0.302576149106308,0.225689445449872,1,0,NA
+43,"M43: (Reactome) TNFR2 non-canonical NF-kB pathway",3,0,0,0,0.766584124839757,-0.10073176524074,0.769230769230769,0,NA
+44,"M44: (WikiPathways) Nuclear receptors meta-pathway",3,0,0,0,0.645901498088228,-0.0149437341615885,0.638888888888889,0,NA
+45,"M45: (BioCarta) CTL mediated immune response against target cells",2,2,2,0,0.0284397335699685,1.24186085074543,0.6,6,"Cd247;Cd3d;Cd3e;Fasl;Gzmb;Prf1"
+46,"M46: (KEGG) Adherens junction",2,0,0,0,0.911138823233208,0.0424694681418521,0.5,0,NA
+47,"M47: (KEGG) Leishmania infection",2,0,0,0,0.721415757861938,0.250553401895065,0.571428571428571,0,NA
+48,"M48: (KEGG) Leukocyte transendothelial migration",2,0,0,0,0.131396630359283,1.33682454964216,0.583333333333333,0,NA
+49,"M49: (KEGG) Neuroactive ligand-receptor interaction",2,0,0,0,0.278469894450908,0.375937449501055,0.4,0,NA
+50,"M50: (PID) Angiopoietin receptor Tie2-mediated signaling",2,0,0,0,0.721415757861938,-0.0474127813438255,0.642857142857143,0,NA
+51,"M51: (PID) AP-1 transcription factor network",2,0,0,0,0.790352847350921,0.0956700736451539,0.666666666666667,0,NA
+52,"M52: (PID) C-MYB transcription factor network",2,0,0,0,0.18957924355462,-0.46775449599613,0.461538461538462,0,NA
+53,"M53: (PID) HIF-1-alpha transcription factor network",2,0,0,0,0.942266128479614,0.0223243237277017,0.5,0,NA
+54,"M54: (PID) IL4-mediated signaling events",2,0,0,0,0.54186613168432,0.319593441936598,0.454545454545455,0,NA
+55,"M55: (Reactome) Adipogenesis",2,0,0,0,0.474744167327557,0.282346224742739,0.416666666666667,0,NA
+56,"M56: (Reactome) Deubiquitination",2,0,0,0,0.3917370563021,-0.535543561930981,1,0,NA
+57,"M57: (Reactome) ESR-mediated signaling",2,0,0,0,0.638786694272449,-0.328230820861692,1,0,NA
+58,"M58: (Reactome) Interleukin-17 signaling",2,0,0,0,0.382397895917818,-0.351027538971428,0.692307692307692,0,NA
+59,"M59: (Reactome) Neutrophil degranulation",2,0,0,0,0.122459366850711,0.933997036586957,0.470588235294118,0,NA
+60,"M60: (Reactome) Nuclear events stimulated by ALK signaling in cancer",2,1,1,0,0.0899188058039789,0.631716467370156,1,0,NA
+61,"M61: (WikiPathways) Adipogenesis",2,0,0,0,0.244162557293894,-0.580949765166611,0.454545454545455,0,NA
+62,"M62: (WikiPathways) Androgen receptor network in prostate cancer",2,0,0,0,0.883958301955186,-0.058526647223362,0.428571428571429,0,NA
+63,"M63: (WikiPathways) Angiogenesis",2,0,0,0,0.393332065142949,-0.263487777624902,0.416666666666667,0,NA
+64,"M64: (WikiPathways) Angiotensin II receptor type 1 pathway",2,0,0,0,0.942947515888556,0.0450826923085882,0.5,0,NA
+65,"M65: (WikiPathways) Cardiac progenitor differentiation",2,0,0,0,0.670303621128656,-0.04243996345381,0.615384615384615,0,NA
+66,"M66: (WikiPathways) Catabolism of skeletal muscle in cachexia",2,0,0,0,0.638786694272449,-0.261425343613385,0.727272727272727,0,NA
+67,"M67: (WikiPathways) Endochondral ossification with skeletal dysplasias",2,0,0,0,0.131396630359283,-0.587554691560712,0.416666666666667,0,NA
+68,"M68: (WikiPathways) Interactions between immune cells and microRNAs in tumor microenvironment",2,0,0,0,0.228737028287327,0.671529310514112,0.538461538461538,0,NA
+69,"M69: (WikiPathways) Oncostatin M signaling",2,0,0,0,0.421131606133636,0.24895232233027,0.428571428571429,0,NA
+70,"M70: (WikiPathways) Photodynamic therapy-induced HIF-1 survival signaling",2,1,0,1,0.0584574086054321,-0.753825118240579,0.454545454545455,0,NA
+71,"M71: (KEGG) Epithelial cell signaling in Helicobacter pylori infection",1,0,0,0,0.927661374923491,0.08676071047329,NA,0,NA
+72,"M72: (KEGG) Pathway Definition from KEGG: (NOG,GREM,CHRD,NBL1) -| BMP",1,0,0,0,0.146041639837644,-0.730636946483354,NA,0,NA
+73,"M73: (KEGG) Primary immunodeficiency",1,1,1,0,0.0292334488099376,1.17063400801959,NA,0,NA
+74,"M74: (PID) ATF-2 transcription factor network",1,0,0,0,0.775523859964029,-0.212812705812066,NA,0,NA
+75,"M75: (PID) Integrins in angiogenesis",1,0,0,0,0.782456225126415,0.208778896092913,NA,0,NA
+76,"M76: (PID) IFN-gamma pathway",1,0,0,0,0.880666076413066,-0.138976508879151,NA,0,NA
+77,"M77: (PID) Regulation of Telomerase",1,0,0,0,0.883958301955186,0.126267841081141,NA,0,NA
+78,"M78: (Reactome) Asparagine N-linked glycosylation",1,0,0,0,0.790352847350921,-0.193252435370085,NA,0,NA
+79,"M79: (Reactome) FOXO-mediated transcription",1,0,0,0,0.883958301955186,-0.137964136319667,NA,0,NA
+80,"M80: (Reactome) Metabolism of lipids",1,0,0,0,0.995327397530224,-0.00199040880709633,NA,0,NA
+81,"M81: (Reactome) Mitotic G1 phase and G1/S transition",1,0,0,0,0.380077099724834,-0.616161349180966,NA,0,NA
+82,"M82: (Reactome) Regulation of Insulin-like Growth Factor (IGF) transport and uptake by Insulin-like Growth Factor Binding Proteins (IGFBPs)",1,0,0,0,0.982617983564468,-0.032623985022245,NA,0,NA
+83,"M83: (Reactome) Signaling by NTRKs",1,0,0,0,0.982617983564468,0.0264579497732137,NA,0,NA
+84,"M84: (Reactome) SUMOylation",1,0,0,0,0.320113492624885,-0.796606984808265,NA,0,NA
+85,"M85: (Reactome) Transcriptional regulation by RUNX2",1,0,0,0,0.142908127509275,-0.837120729591099,NA,0,NA
+86,"M86: (Reactome) Transport of small molecules",1,0,0,0,0.850546759478443,-0.150213275207848,NA,0,NA
+87,"M87: (Reactome) Vesicle-mediated transport",1,0,0,0,0.805506267974625,0.244425820244464,NA,0,NA
+88,"M88: (SigmaAldrich) Cytokines can induce activation of matrix metalloproteinases, which degrade extracellular matrix.",1,1,1,0,0.0493341358323732,0.941488077682738,NA,0,NA
+89,"M89: (WikiPathways) 1p36 copy number variation syndrome",1,0,0,0,0.835739226395998,-0.170586924783239,NA,0,NA
+90,"M90: (WikiPathways) 22q11.2 copy number variation syndrome",1,0,0,0,0.489242648175295,-0.411838757367914,NA,0,NA
+91,"M91: (WikiPathways) 2q37 copy number variation syndrome",1,0,0,0,0.942266128479614,0.111238934514908,NA,0,NA
+92,"M92: (WikiPathways) ADHD and autism (ASD) pathways",1,0,0,0,0.380077099724834,0.509422585370507,NA,0,NA
+93,"M93: (WikiPathways) Apoptosis-related network due to altered Notch3 in ovarian cancer",1,0,0,0,0.474744167327557,0.573014088504106,NA,0,NA
+94,"M94: (WikiPathways) Axon guidance",1,0,0,0,0.474744167327557,-0.479651822673915,NA,0,NA
+95,"M95: (WikiPathways) CCL18 signaling",1,0,0,0,0.957322198717603,0.0591504376627313,NA,0,NA
+96,"M96: (WikiPathways) Cell interactions of the pancreatic cancer microenvironment",1,0,0,0,0.393332065142949,0.676039450774,NA,0,NA
+97,"M97: (WikiPathways) Circadian rhythm genes",1,0,0,0,0.585157591650605,-0.338472389792507,NA,0,NA
+98,"M98: (WikiPathways) Complement system in neuronal development and plasticity",1,0,0,0,0.927661374923491,0.0805014603101468,NA,0,NA
+99,"M99: (WikiPathways) Development of ureteric collection system",1,0,0,0,0.119804722872168,-0.943580383823709,NA,0,NA
+100,"M100: (WikiPathways) DNA damage response (only ATM dependent)",1,0,0,0,0.886595490971455,0.133203403742041,NA,0,NA
+101,"M101: (WikiPathways) Ebola virus infection in host",1,0,0,0,0.932858525988728,-0.0790367189563431,NA,0,NA
+102,"M102: (WikiPathways) Ectoderm differentiation",1,0,0,0,0.850546759478443,-0.152731239397363,NA,0,NA
+103,"M103: (WikiPathways) Fatty acids and lipoproteins transport in hepatocytes",1,0,0,0,0.54186613168432,0.638852810489058,NA,0,NA
+104,"M104: (WikiPathways) Hair follicle development: cytodifferentiation - stage 3 of 3",1,0,0,0,0.131396630359283,-0.9430703200285,NA,0,NA
+105,"M105: (WikiPathways) Head and neck squamous cell carcinoma",1,0,0,0,0.452061378780076,-0.411541077393518,NA,0,NA
+106,"M106: (WikiPathways) Hepatitis C and hepatocellular carcinoma",1,0,0,0,0.751770733975868,-0.235238334440566,NA,0,NA
+107,"M107: (WikiPathways) IL1 and megakaryocytes in obesity",1,0,0,0,0.374092699363227,0.724361379105413,NA,0,NA
+108,"M108: (WikiPathways) IL19 signaling",1,0,0,0,0.505710454563793,0.51606543869179,NA,0,NA
+109,"M109: (WikiPathways) Integrin-mediated cell adhesion",1,0,0,0,0.171030317495993,0.676350078553758,NA,0,NA
+110,"M110: (WikiPathways) Interactions of natural killer cells in pancreatic cancer",1,0,0,0,0.393332065142949,0.679343434669065,NA,0,NA
+111,"M111: (WikiPathways) Male infertility",1,0,0,0,0.801655688306907,0.168765572141387,NA,0,NA
+112,"M112: (WikiPathways) Markers of kidney cell lineage",1,0,0,0,0.374092699363227,-0.531576838614232,NA,0,NA
+113,"M113: (WikiPathways) Neural crest differentiation",1,1,0,1,0.0111550073341095,-1.48075883773618,NA,0,NA
+114,"M114: (WikiPathways) NF1 copy number variation syndrome",1,0,0,0,0.320113492624885,-0.603859280924212,NA,0,NA
+115,"M115: (WikiPathways) Non-genomic actions of 1,25 dihydroxyvitamin D3",1,0,0,0,0.619125538758408,0.328364484725778,NA,0,NA
+116,"M116: (WikiPathways) Primary ovarian insufficiency",1,0,0,0,0.981859133521307,0.0433496196120845,NA,0,NA
+117,"M117: (WikiPathways) Regucalcin in proximal tubule epithelial kidney cells",1,0,0,0,0.53377097245168,0.390513099048731,NA,0,NA
+118,"M118: (WikiPathways) Smith-Magenis and Potocki-Lupski syndrome copy number variation",1,0,0,0,0.868061861828125,0.146834314578911,NA,0,NA
+119,"M119: (WikiPathways) Sudden infant death syndrome (SIDS) susceptibility pathways",1,0,0,0,0.981859133521307,-0.0267448396679391,NA,0,NA
+120,"M120: (WikiPathways) T cell modulation in pancreatic cancer",1,0,0,0,0.434831415170388,-0.502780040051672,NA,0,NA
+121,"M121: (WikiPathways) TAR syndrome",1,0,0,0,0.855403084942016,0.155426111253704,NA,0,NA
+122,"M122: (WikiPathways) TYROBP causal network in microglia",1,1,1,0,0.0188279303985857,1.57805419866873,NA,0,NA
+123,"M123: (WikiPathways) Vitamin D receptor pathway",1,0,0,0,0.803889452566614,-0.203395293116867,NA,0,NA

@@ -1,0 +1,29 @@
+# Figure data written by Figures_tables_part0_dataprep.R on 2026-12-07 14:16:32
+# fig_cells: 328211 cells; fig_cd8: 12612 cells; fig_myeloid: 112396 cells; panel genes: 680
+file	source	source_mtime	size_KB
+fig_cells.rds	output/R/DKO_banksy_merged.rds	2026-09-28 19:09:41	6966.4
+fig_cd8.rds	output/R/DKO_banksy_merged.rds	2026-09-28 19:09:41	3137
+fig_myeloid.rds	output/R/DKO_banksy_merged.rds	2026-09-28 19:09:41	22912
+03_t_cell_clusters/tcell_cluster_assignments.csv	output/R/03_t_cell_clusters/tcell_cluster_assignments.csv	2026-12-06 11:21:12	837.3
+11_spatial_dirichlet/immune_proportions_per_sample.csv	output/R/11_spatial_dirichlet/immune_proportions_per_sample.csv	2026-12-05 22:24:23	4.1
+11_spatial_dirichlet/epi_fib_proportions_per_sample.csv	output/R/11_spatial_dirichlet/epi_fib_proportions_per_sample.csv	2026-12-05 22:24:27	2.3
+11_spatial_dirichlet/domain_proportions_per_sample.csv	output/R/11_spatial_dirichlet/domain_proportions_per_sample.csv	2026-12-05 22:24:28	1.6
+11_spatial_dirichlet/dirichlet_DKOvsWT_immune.csv	output/R/11_spatial_dirichlet/dirichlet_DKOvsWT_immune.csv	2026-12-05 22:24:23	1
+11_spatial_dirichlet/dirichlet_DKOvsWT_epi_fib.csv	output/R/11_spatial_dirichlet/dirichlet_DKOvsWT_epi_fib.csv	2026-12-05 22:24:27	0.6
+11_spatial_dirichlet/dirichlet_DKOvsWT_domains.csv	output/R/11_spatial_dirichlet/dirichlet_DKOvsWT_domains.csv	2026-12-05 22:24:28	0.4
+12_DE_pathways/Tumor Core/Tumor Core_diffPathways.csv	output/R/12_DE_pathways/Tumor Core/Tumor Core_diffPathways.csv	2026-11-23 16:56:01	110.6
+12_DE_pathways/Tumor Core/Tumor Core_pathway_modules.csv	output/R/12_DE_pathways/Tumor Core/Tumor Core_pathway_modules.csv	2026-11-23 16:56:06	138.4
+12_DE_pathways/Tumor Core/Tumor Core_module_summary.csv	output/R/12_DE_pathways/Tumor Core/Tumor Core_module_summary.csv	2026-11-23 16:56:06	14.7
+15_tumor_trajectory_working/CD8pos_T/trajectory_heatmap_data_pseudobulk_nb.rds	output/R/15_tumor_trajectory_working/CD8pos_T/trajectory_heatmap_data_pseudobulk_nb.rds	2026-11-29 21:56:33	208.5
+20_cell_cell_colocalization/pairwise_colocalization_DKOvsWT.csv	output/R/20_cell_cell_colocalization/pairwise_colocalization_DKOvsWT.csv	2026-12-06 11:23:16	6.7
+20_cell_cell_colocalization/run_parameters.txt	output/R/20_cell_cell_colocalization/run_parameters.txt	2026-12-06 11:22:02	1.9
+20_cell_cell_colocalization/CD8T_C1/focal_target_colocalization_tests.csv	output/R/20_cell_cell_colocalization/CD8T_C1/focal_target_colocalization_tests.csv	2026-12-06 11:23:25	3.3
+20_cell_cell_colocalization/CD8T_C2/focal_target_colocalization_tests.csv	output/R/20_cell_cell_colocalization/CD8T_C2/focal_target_colocalization_tests.csv	2026-12-06 11:23:22	9
+20_cell_cell_colocalization/CD8T_C3/focal_target_colocalization_tests.csv	output/R/20_cell_cell_colocalization/CD8T_C3/focal_target_colocalization_tests.csv	2026-12-06 11:23:19	3.3
+20_cell_cell_colocalization/CD8T_C4/focal_target_colocalization_tests.csv	output/R/20_cell_cell_colocalization/CD8T_C4/focal_target_colocalization_tests.csv	2026-12-06 11:23:16	3.3
+20_cell_cell_colocalization/Cxcl16_macrophage/focal_target_colocalization_tests.csv	output/R/20_cell_cell_colocalization/Cxcl16_macrophage/focal_target_colocalization_tests.csv	2026-12-06 11:23:28	3.6
+20_cell_cell_colocalization/Arg1_macrophage/focal_target_colocalization_tests.csv	output/R/20_cell_cell_colocalization/Arg1_macrophage/focal_target_colocalization_tests.csv	2026-12-06 11:23:31	3.6
+20_cell_cell_colocalization/Mrc1_macrophage/focal_target_colocalization_tests.csv	output/R/20_cell_cell_colocalization/Mrc1_macrophage/focal_target_colocalization_tests.csv	2026-12-06 11:23:33	3.6
+20_cell_cell_colocalization/Ccr7_DC/focal_target_colocalization_tests.csv	output/R/20_cell_cell_colocalization/Ccr7_DC/focal_target_colocalization_tests.csv	2026-12-06 11:23:36	3.4
+20_cell_cell_colocalization/cDC1/focal_target_colocalization_tests.csv	output/R/20_cell_cell_colocalization/cDC1/focal_target_colocalization_tests.csv	2026-12-06 11:23:41	3.3
+20_cell_cell_colocalization/pDC/focal_target_colocalization_tests.csv	output/R/20_cell_cell_colocalization/pDC/focal_target_colocalization_tests.csv	2026-12-06 11:23:39	3.3

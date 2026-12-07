@@ -25,7 +25,9 @@
 # Compiled figure (Figure_s_dc_compiled): a; b; c (white) on one page.
 # Object names (MAC_*, FSM_*) are those of the macrophage script.
 #
-# Input:  output/R/DKO_banksy_merged.rds
+# Input:  (all inputs are read from FIGDATA_DIR = output/R/figure_data, written by
+#         Figures_tables_part0_dataprep.R from the files below)
+#         output/R/DKO_banksy_merged.rds (as part 0's fig_cells.rds and fig_myeloid.rds)
 #         output/R/20_cell_cell_colocalization/pairwise_colocalization_DKOvsWT.csv
 #         output/R/20_cell_cell_colocalization/{Ccr7_DC,cDC1,pDC}/
 #           focal_target_colocalization_tests.csv
@@ -54,7 +56,7 @@ FIG_DIR <- file.path(PROJECT_DIR, "output", "figures")
 TAB_DIR <- file.path(PROJECT_DIR, "output", "tables")
 dir.create(FIG_DIR, recursive = TRUE, showWarnings = FALSE)
 dir.create(TAB_DIR, recursive = TRUE, showWarnings = FALSE)
-COLOC_DIR <- file.path(PROJECT_DIR, "output", "R", "20_cell_cell_colocalization")
+COLOC_DIR <- file.path(FIGDATA_DIR, "20_cell_cell_colocalization")
 
 SEED <- 42
 
@@ -94,25 +96,27 @@ TUMOR_MAP_COLOR <- "#1565C0"                        # as Figure 7g
 # ==============================================================================
 # 1. Data
 # ==============================================================================
-seu <- readRDS(file.path(PROJECT_DIR, "output", "R", "DKO_banksy_merged.rds"))
+# All cells (fig_cells.rds) and the myeloid Seurat subset (fig_myeloid.rds), from part 0
+fig_cells <- readRDS(file.path(FIGDATA_DIR, "fig_cells.rds"))
 cells <- data.frame(
-  sample    = as.character(seu$sample),
-  condition = as.character(seu$condition),
-  celltype  = as.character(seu$Tier1_celltype),
-  x         = Embeddings(seu, "spatial")[, 1],
-  y         = Embeddings(seu, "spatial")[, 2],
-  row.names = colnames(seu)
+  sample    = fig_cells$sample,
+  condition = fig_cells$condition,
+  celltype  = fig_cells$Tier1_celltype,
+  x         = fig_cells$x,
+  y         = fig_cells$y,
+  row.names = fig_cells$cell
 )
 
 # QC-pass DCs (as 21_01) for panel a; log-normalized as in 03_01 (only
 # if "data" holds raw counts)
-mac_cells <- colnames(seu)[seu$Tier1_celltype %in% MAC_TYPES &
-                             seu$total_counts >= MIN_TOTAL_COUNTS &
-                             seu$n_genes_by_counts >= MIN_GENES_DETECTED]
-DefaultAssay(seu) <- "RNA"
-mac <- DietSeurat(subset(seu, cells = mac_cells), assays = "RNA", dimreducs = NULL)
-panel_genes <- rownames(seu)
-rm(seu); invisible(gc())
+mac_cells <- fig_cells$cell[fig_cells$Tier1_celltype %in% MAC_TYPES &
+                              fig_cells$total_counts >= MIN_TOTAL_COUNTS &
+                              fig_cells$n_genes_by_counts >= MIN_GENES_DETECTED]
+fig_myeloid <- readRDS(file.path(FIGDATA_DIR, "fig_myeloid.rds"))
+stopifnot(all(mac_cells %in% colnames(fig_myeloid)))
+mac <- subset(fig_myeloid, cells = mac_cells)
+panel_genes <- rownames(fig_myeloid)
+rm(fig_myeloid, fig_cells); invisible(gc())
 if (identical(GetAssayData(mac, assay = "RNA", layer = "data"),
               GetAssayData(mac, assay = "RNA", layer = "counts"))) {
   mac <- NormalizeData(mac, assay = "RNA")

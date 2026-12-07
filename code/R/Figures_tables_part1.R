@@ -61,8 +61,11 @@
 # 7k -> AuxF); 7d uses content names (F7PW_*). File and table names use the
 # current letters.
 #
-# Input:  output/R/DKO_banksy_merged.rds (Tier1_celltype, sample, condition,
-#         "spatial" reduction in µm, centred per sample by 01_01)
+# Input:  (all inputs are read from FIGDATA_DIR = output/R/figure_data, written by
+#         Figures_tables_part0_dataprep.R from the files below)
+#         output/R/DKO_banksy_merged.rds (Tier1_celltype, sample, condition,
+#         "spatial" reduction in µm, centred per sample by 01_01; as part 0's
+#         fig_cells.rds and fig_cd8.rds)
 #         output/R/11_spatial_dirichlet/{immune,epi_fib}_proportions_per_sample.csv
 #         output/R/11_spatial_dirichlet/dirichlet_DKOvsWT_{immune,epi_fib}.csv
 #         output/R/03_t_cell_clusters/tcell_cluster_assignments.csv (cells,
@@ -152,30 +155,32 @@ BG_THEMES <- list(
 # ==============================================================================
 # 1. Data
 # ==============================================================================
-seu <- readRDS(file.path(PROJECT_DIR, "output", "R", "DKO_banksy_merged.rds"))
+# All cells (fig_cells.rds) and the CD8+ T Seurat subset (fig_cd8.rds), from part 0
+fig_cells <- readRDS(file.path(FIGDATA_DIR, "fig_cells.rds"))
 
 cells <- data.frame(
-  sample    = as.character(seu$sample),
-  condition = as.character(seu$condition),
-  celltype  = factor(as.character(seu$Tier1_celltype), levels = TIER1_ORDER),
-  domain    = factor(as.character(seu$banksy_domain_name), levels = DOMAIN_ORDER),
-  x         = Embeddings(seu, "spatial")[, 1],
-  y         = Embeddings(seu, "spatial")[, 2]
+  sample    = fig_cells$sample,
+  condition = fig_cells$condition,
+  celltype  = factor(fig_cells$Tier1_celltype, levels = TIER1_ORDER),
+  domain    = factor(fig_cells$banksy_domain_name, levels = DOMAIN_ORDER),
+  x         = fig_cells$x,
+  y         = fig_cells$y,
+  row.names = fig_cells$cell
 )
 stopifnot(!anyNA(cells$celltype), !anyNA(cells$domain))
 
 # CD8+ T subset for 7e/7f: the QC-pass cells and res 0.5 clusters from 03_01
 TCELL_RES_COL <- "tcell_clust_res.0.5"
-tc_assign <- read.csv(file.path(PROJECT_DIR, "output", "R", "03_t_cell_clusters",
+tc_assign <- read.csv(file.path(FIGDATA_DIR, "03_t_cell_clusters",
                                 "tcell_cluster_assignments.csv"), check.names = FALSE)
-stopifnot(all(tc_assign$cell %in% colnames(seu)))
 # 03_01's res 0.5 clusters are numbered as in the figures (C1-C4)
 tc_assign$cluster <- factor(paste0("C", tc_assign[[TCELL_RES_COL]]), levels = paste0("C", 1:4))
 stopifnot(!anyNA(tc_assign$cluster))
 
-DefaultAssay(seu) <- "RNA"
-tcell <- DietSeurat(subset(seu, cells = tc_assign$cell), assays = "RNA", dimreducs = NULL)
-rm(seu); invisible(gc())
+fig_cd8 <- readRDS(file.path(FIGDATA_DIR, "fig_cd8.rds"))
+stopifnot(all(tc_assign$cell %in% colnames(fig_cd8)))
+tcell <- subset(fig_cd8, cells = tc_assign$cell)
+rm(fig_cd8, fig_cells); invisible(gc())
 # Same normalization rule as 03_01: log-normalize only if "data" is raw counts
 if (identical(GetAssayData(tcell, assay = "RNA", layer = "data"),
               GetAssayData(tcell, assay = "RNA", layer = "counts"))) {
@@ -366,7 +371,7 @@ F7B_HEIGHT    <- F7_ROW1_H
 F7B_WIDTH     <- PAGE_WIDTH - F7A_MAPS_W - 0.05   # in, 7a + 7b
 F7B_B_X       <- 0.575   # letter b: just left of 7b's y-axis title, fraction of the 7a+7b file's width
 
-DIRICHLET_DIR <- file.path(PROJECT_DIR, "output", "R", "11_spatial_dirichlet")
+DIRICHLET_DIR <- file.path(FIGDATA_DIR, "11_spatial_dirichlet")
 
 # Per-sample proportions and 11_01's Dirichlet statistics for one cell-type group
 read_dirichlet <- function(set, celltypes) {
@@ -568,7 +573,7 @@ F7PW_CUT_CHARS  <- 44                    # where the one very long KEGG name is 
 F7PW_BOX_W      <- 1.75                  # in, group title + common-genes box column
 F7PW_BAR_W      <- 0.5                   # in, bar panel
 
-PATH_DIR <- file.path(PROJECT_DIR, "output", "R", "12_DE_pathways", "Tumor Core")
+PATH_DIR <- file.path(FIGDATA_DIR, "12_DE_pathways", "Tumor Core")
 pw  <- read.csv(file.path(PATH_DIR, "Tumor Core_diffPathways.csv"), row.names = 1)
 pwm <- read.csv(file.path(PATH_DIR, "Tumor Core_pathway_modules.csv"))
 pws <- read.csv(file.path(PATH_DIR, "Tumor Core_module_summary.csv"))
@@ -844,7 +849,7 @@ F7EH_TARGET   <- "Tumor"
 F7EH_WIDTH    <- F7_RIGHT_W                     # under 7e, right of 7d
 F7EH_HEIGHT   <- F7_H_H
 
-COLOC_DIR <- file.path(PROJECT_DIR, "output", "R", "20_cell_cell_colocalization")
+COLOC_DIR <- file.path(FIGDATA_DIR, "20_cell_cell_colocalization")
 
 # P value as a plotmath label: "P = 0.012" or "P = 8.1 x 10^-4" (as in 20_01);
 # sym = the symbol, e.g. "italic(P)[adj]"

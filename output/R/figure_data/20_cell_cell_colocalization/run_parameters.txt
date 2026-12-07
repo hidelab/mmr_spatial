@@ -1,0 +1,42 @@
+20_01 cell-cell colocalization, run 2026-12-06 11:22:02
+SEED                     = 42
+GRAPH_METHOD             = knn
+DELAUNAY_HOPS            = 2
+K_NN                     = 30
+RADIUS                   = 30
+N_PERM                   = 2000
+TCELL_CLUSTER_COL        = tcell_clust_res.0.5
+FOCUS_SAMPLE             = DKO2
+RUN_NEIGHBORHOOD_PROFILE = TRUE
+EXCLUDE_SUBTYPES         = 
+DC_GROUPING              = separate
+
+GROUPS:
+  CD8T_C1            labels=CD8T_C1; same_kind=CD8T_QC; display=CD8+ T C1
+  CD8T_C2            labels=CD8T_C2; same_kind=CD8T_QC; display=CD8+ T C2
+  CD8T_C3            labels=CD8T_C3; same_kind=CD8T_QC; display=CD8+ T C3
+  CD8T_C4            labels=CD8T_C4; same_kind=CD8T_QC; display=CD8+ T C4
+  CD8T_QC            pattern=^CD8T_C[0-9]+$; display=CD8+ T
+  Tumor              labels=Tumor; display=Tumor
+  Macrophage         labels=Macrophage (Arg1+)|Macrophage (Mrc1+)|Macrophage (Cxcl16+); display=macrophages
+  Cxcl16_macrophage  labels=Macrophage (Cxcl16+); same_kind=Macrophage; display=Cxcl16+ macrophage
+  Arg1_macrophage    labels=Macrophage (Arg1+); same_kind=Macrophage; display=Arg1+ macrophage
+  Mrc1_macrophage    labels=Macrophage (Mrc1+); same_kind=Macrophage; display=Mrc1+ macrophage
+  DC_all             labels=cDC1|pDC|DC (Ccr7+); display=DCs
+  Ccr7_DC            labels=DC (Ccr7+); same_kind=DC_all; display=Ccr7+ DC
+  pDC                labels=pDC; same_kind=DC_all; display=pDC
+  cDC1               labels=cDC1; same_kind=DC_all; display=cDC1
+
+PAIRS (focal -> target [BH family]):
+  CD8T_C4 -> Tumor [CD8T_subtypes]
+  CD8T_C3 -> Tumor [CD8T_subtypes]
+  CD8T_C2 -> Tumor [CD8T_subtypes]
+  CD8T_C1 -> Tumor [CD8T_subtypes]
+  Cxcl16_macrophage -> Tumor [myeloid]
+  Arg1_macrophage -> Tumor [myeloid]
+  Mrc1_macrophage -> Tumor [myeloid]
+  Ccr7_DC -> Tumor [myeloid]
+  pDC -> Tumor [myeloid]
+  cDC1 -> Tumor [myeloid]
+  CD8T_C2 -> Cxcl16_macrophage [CD8T_C2_partners]
+  CD8T_C2 -> Ccr7_DC [CD8T_C2_partners]

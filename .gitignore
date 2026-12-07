@@ -18,6 +18,12 @@ misc/
 output/*
 !output/.gitkeep
 
+# Allow the figure-script data (Figures_tables_part0_dataprep.R, ~34 MB)
+!output/R/
+output/R/*
+!output/R/figure_data/
+!output/R/figure_data/**
+
 # Allow this file
 !.gitignore
 
@@ -34,3 +40,4 @@ __pycache__/
 *.Rhistory
 *.RData
 Rplots.pdf
+.DS_Store
