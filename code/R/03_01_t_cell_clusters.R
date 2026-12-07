@@ -4,6 +4,9 @@
 # (spatially augmented) PCA and is NOT used here. The scanpy-derived
 # "X_pca_harmony" (RNA assay) is used when present; otherwise PCA + Harmony are
 # recomputed on the RNA assay of the CD8+ T subset.
+# The primary (res 0.5) clusters are renumbered 1-4 to the paper's labels
+# (TCELL_RELABEL; C1 Mki67+, C2 Klrk1+, C3 Prf1+, C4 mixed); the other
+# resolutions keep Louvain's 0-based numbers.
 #
 # Read-only on existing RDS files: the merged object is loaded but never saved.
 # New outputs go to output/R/03_t_cell_clusters/ and existing RDS files there
@@ -179,6 +182,18 @@ for (res in TCELL_RESOLUTIONS) {
 }
 clust_cols <- paste0("tcell_clust_res.", TCELL_RESOLUTIONS)
 primary_col <- paste0("tcell_clust_res.", TCELL_RESOLUTION)
+
+# Primary clusters renumbered to the labels used in the paper (Louvain numbers
+# them 0-3 by size): 3 -> 1 (Mki67+), 2 -> 2 (Klrk1+), 1 -> 3 (Prf1+), 0 -> 4
+# (mixed). Every downstream output uses these numbers. The mapping belongs to
+# this clustering: if a re-run changes the clusters, the checks below stop.
+TCELL_RELABEL <- c("3" = "1", "2" = "2", "1" = "3", "0" = "4")
+old_primary <- as.character(tcell@meta.data[[primary_col]])
+stopifnot(setequal(old_primary, names(TCELL_RELABEL)),
+          identical(as.vector(table(old_primary)[names(TCELL_RELABEL)]),
+                    c(1375L, 1802L, 2296L, 2854L)))
+tcell@meta.data[[primary_col]] <- factor(unname(TCELL_RELABEL[old_primary]),
+                                         levels = sort(unname(TCELL_RELABEL)))
 Idents(tcell) <- primary_col
 
 cat("Clusters per resolution:\n")

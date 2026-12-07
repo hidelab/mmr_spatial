@@ -30,10 +30,9 @@
 #   outputs.
 # Figure 7e: UMAPs of QC-pass CD8+ T cells, WT above DKO (condition and
 #   cell count under each), coloured by the res 0.5 clustering used downstream
-#   (03_01). Figure labels (CD8_FIG_LABEL) differ from 03_01's cluster numbers:
-#   03_01 C3 -> C1 (vivid purple), C2 -> C2 (dark red), C1 -> C3 (orange-red),
-#   C0 -> C4 (lemon yellow; mixed); panels 7e-7h list C1, C2, C3
-#   (C4). Key underneath, one cluster per line with its cell count.
+#   (03_01, which numbers the clusters as in the figures): C1 (vivid purple),
+#   C2 (dark red), C3 (orange-red), C4 (lemon yellow; mixed); panels 7e-7h list
+#   C1, C2, C3 (C4). Key underneath, one cluster per line with its cell count.
 # Figure 7f: dot plot of the 03_01 curated markers per CD8+ T cluster (as
 #   03_01's dotplot_curated_markers, genes on rows, legend underneath).
 # Figure 7h: DKO vs WT colocalization of CD8+ T C1, C2 and C3 with tumor cells,
@@ -43,7 +42,7 @@
 #   from random cells), bar = condition mean. P_adj = sample-level binomial GLMM (per-sample link
 #   counts, offset logit(expected), random intercept per sample, LRT for
 #   condition), BH-adjusted across 20_01's pairwise comparisons of the same family
-#   (which still includes C4 = 03_01 C0 -> tumor, not shown). One y axis range for all three.
+#   (which also includes C4 -> tumor, not shown). One y axis range for all three.
 #   20_01's neighbor graph (run 2026-12-02): k-nearest neighbors, k = 30, links <= 30 um.
 #   Values read from 20_01's outputs, not recomputed.
 # Figure 7g: spatial maps (saved on black and on white), 3 equal rows (CD8+ T C1, C2 and C3, each
@@ -170,12 +169,9 @@ TCELL_RES_COL <- "tcell_clust_res.0.5"
 tc_assign <- read.csv(file.path(PROJECT_DIR, "output", "R", "03_t_cell_clusters",
                                 "tcell_cluster_assignments.csv"), check.names = FALSE)
 stopifnot(all(tc_assign$cell %in% colnames(seu)))
-# Figure labels of the 03_01 clusters (C<res 0.5 cluster> -> figure label); panels
-# list the clusters in figure-label order (C1, C2, C3, C4)
-CD8_FIG_LABEL <- c(C0 = "C4", C1 = "C3", C2 = "C2", C3 = "C1")
-tc_assign$cluster_0301 <- paste0("C", tc_assign[[TCELL_RES_COL]])
-stopifnot(all(tc_assign$cluster_0301 %in% names(CD8_FIG_LABEL)))
-tc_assign$cluster <- factor(CD8_FIG_LABEL[tc_assign$cluster_0301], levels = sort(unname(CD8_FIG_LABEL)))
+# 03_01's res 0.5 clusters are numbered as in the figures (C1-C4)
+tc_assign$cluster <- factor(paste0("C", tc_assign[[TCELL_RES_COL]]), levels = paste0("C", 1:4))
+stopifnot(!anyNA(tc_assign$cluster))
 
 DefaultAssay(seu) <- "RNA"
 tcell <- DietSeurat(subset(seu, cells = tc_assign$cell), assays = "RNA", dimreducs = NULL)
@@ -710,10 +706,10 @@ F7D_GENE_CAT <- setNames(rep(names(F7D_CATEGORIES), lengths(F7D_CATEGORIES)),
                          unlist(F7D_CATEGORIES, use.names = FALSE))[F7D_MARKERS]
 
 # CD8+ T cluster colours for 7e and 7g
-F7C_COLORS <- c(C1 = "#8A2BE2",   # vivid purple   (03_01 C3)
-                C2 = "#A32638",   # dark red       (03_01 C2)
-                C3 = "#F46D43",   # orange-red     (03_01 C1)
-                C4 = "#F4E04D")   # lemon yellow   (03_01 C0)
+F7C_COLORS <- c(C1 = "#8A2BE2",   # vivid purple
+                C2 = "#A32638",   # dark red
+                C3 = "#F46D43",   # orange-red
+                C4 = "#F4E04D")   # lemon yellow (mixed)
 stopifnot(setequal(names(F7C_COLORS), levels(tc_assign$cluster)))
 # Key labels: cluster, description, cells over both conditions
 F7C_DESCRIPTION <- c(C4 = "mixed")
@@ -841,7 +837,9 @@ cat(sprintf("Figure 7e: %.2f in wide (WT over DKO); 7f: %.2f x %.2f in; %d CD8+ 
 # ==============================================================================
 # 7. Figure 7h — DKO vs WT colocalization of CD8+ T C1 / C2 / C3 with tumor
 # ==============================================================================
-F7EH_SUBTYPES <- c(C1 = "3", C2 = "2", C3 = "1")   # figure label = 03_01 res 0.5 cluster, left to right
+F7EH_SUBTYPES <- c(C1 = "1", C2 = "2", C3 = "3")   # 03_01 res 0.5 cluster, left to right
+# Table 7h also lists C4 (mixed; not plotted), the fourth test of the BH family
+F7EH_TABLE_SUBTYPES <- c(F7EH_SUBTYPES, C4 = "4")
 F7EH_TARGET   <- "Tumor"
 F7EH_WIDTH    <- F7_RIGHT_W                     # under 7e, right of 7d
 F7EH_HEIGHT   <- F7_H_H
@@ -860,7 +858,7 @@ format_p_math <- function(p, sym = "italic(P)") {
 
 # DKO vs WT statistics: 20_01's pairwise table (sample-level GLMM, BH within the pair family)
 coloc_pairs <- read.csv(file.path(COLOC_DIR, "pairwise_colocalization_DKOvsWT.csv"), check.names = FALSE)
-coloc <- lapply(F7EH_SUBTYPES, function(cl) {
+coloc <- lapply(F7EH_TABLE_SUBTYPES, function(cl) {
   d <- file.path(COLOC_DIR, paste0("CD8T_C", cl))
   list(samples = subset(read.csv(file.path(d, "focal_target_colocalization_tests.csv")),
                         target == F7EH_TARGET),
@@ -870,7 +868,7 @@ stopifnot(all(sapply(coloc, function(x) nrow(x$glmm) == 1)),
           !any(sapply(coloc, function(x) x$glmm$sampleGLMM_singular)))
 
 # Shared y range so the panels are directly comparable; bracket sits above all points
-y_all <- c(0, unlist(lapply(coloc, function(x) x$samples$log2_enrich_vs_random)))
+y_all <- c(0, unlist(lapply(coloc[names(F7EH_SUBTYPES)], function(x) x$samples$log2_enrich_vs_random)))
 y_br  <- max(y_all) + 0.10 * diff(range(y_all))
 y_lim <- c(min(y_all) - 0.08 * diff(range(y_all)), y_br + 0.32 * diff(range(y_all)))
 
@@ -910,12 +908,12 @@ f7eh <- ggplot(f7eh_df, aes(condition, log2_enrich_vs_random)) +
 save_pdf_png(f7eh, file.path(FIG_DIR, "Figure7h_CD8T_tumor_colocalization"),
              width = F7EH_WIDTH, height = F7EH_HEIGHT)
 
-# Table 7h: sample-level GLMM behind the P values in 7h
-t7eh <- do.call(rbind, lapply(names(F7EH_SUBTYPES), function(panel) {
+# Table 7h: sample-level GLMM behind the P values in 7h, plus C4 (not plotted), so
+# the table holds every test of the BH family
+t7eh <- do.call(rbind, lapply(names(F7EH_TABLE_SUBTYPES), function(panel) {
   g <- coloc[[panel]]$glmm
-  data.frame(panel = "7h",
+  data.frame(panel = if (panel %in% names(F7EH_SUBTYPES)) "7h" else "not shown",
              subtype = paste("CD8+ T", panel),                 # figure label
-             subtype_0301 = g$focal,                           # 03_01 res 0.5 cluster (20_01 group)
              target = g$target,
              model = "sample-level binomial GLMM, random intercept per sample",
              mean_log2_obs_exp_WT = g$mean_log2_enrich_WT,
@@ -932,6 +930,7 @@ t7eh <- do.call(rbind, lapply(names(F7EH_SUBTYPES), function(panel) {
              n_samples_DKO = g$n_samples_DKO,
              n_cells_subtype = sum(coloc[[panel]]$samples$n_focal))
 }))
+stopifnot(nrow(t7eh) == t7eh$n_comparisons_BH[1])   # whole BH family in the table
 write.csv(t7eh, file.path(TAB_DIR, "Table7h_tumor_colocalization_glmm.csv"), row.names = FALSE)
 cat("Figure 7h sample-level GLMM:\n")
 print(t7eh[, c("panel", "subtype", "log_odds_DKO_vs_WT", "se", "P_LRT", "P_adj_BH")], row.names = FALSE)

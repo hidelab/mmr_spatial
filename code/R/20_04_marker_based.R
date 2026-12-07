@@ -63,11 +63,11 @@ QUADS <- tibble::tribble(
 # Cell groups: cell labels (Tier1 types, QC-pass CD8+ T split into 03_01
 # subtypes CD8T_C<k>) and the name used in plots
 BASE_GROUPS <- list(
-  CD8T_C0           = list(labels = "CD8T_C0", display = "CD8+ T C0"),
   CD8T_C1           = list(labels = "CD8T_C1", display = "CD8+ T C1"),
   CD8T_C2           = list(labels = "CD8T_C2", display = "CD8+ T C2"),
   CD8T_C3           = list(labels = "CD8T_C3", display = "CD8+ T C3"),
-  CD8T_QC           = list(labels = paste0("CD8T_C", 0:3), display = "CD8+ T"),
+  CD8T_C4           = list(labels = "CD8T_C4", display = "CD8+ T C4"),
+  CD8T_QC           = list(labels = paste0("CD8T_C", 1:4), display = "CD8+ T"),
   Tumor             = list(labels = "Tumor", display = "Tumor"),
   Macrophage        = list(labels = grep("^Macrophage", TIER1_ORDER, value = TRUE), display = "Macrophage"),
   Cxcl16_macrophage = list(labels = "Macrophage (Cxcl16+)", display = "Cxcl16+ macrophage"),

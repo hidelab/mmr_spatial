@@ -28,7 +28,7 @@
 #   (formerly Figure 7j; re-styled from 04_02's volcano_merged_domain_3_Tumor
 #   Core.pdf); every DEG (padj < FDR_THRESHOLD, |log2FC| > LFC_THRESHOLD, as
 #   04_01) is labelled. Values read from 04_01's output, not recomputed.
-# Figures AuxG1-AuxG4: per-sample colocalization of CD8+ T C1-C4 (Figure 7 labels; 03_01 C3, C2, C1, C0) with tumor cells
+# Figures AuxG1-AuxG4: per-sample colocalization of CD8+ T C1-C4 (03_01 res 0.5 clusters, as Figure 7) with tumor cells
 #   (formerly Figure Sc; re-styled from 20_01's focal_vs_random_per_sample), one
 #   panel per subtype, one y range: log2(observed / expected fraction of the
 #   subtype's graph links that reach tumor cells), expected from random non-tumor
@@ -61,7 +61,7 @@
 #         output/R/20_cell_cell_colocalization/{Ccr7_DC,Cxcl16_macrophage}/
 #           {focal_vs_random_per_sample,focal_target_colocalization_tests}.csv
 #         output/R/04_DEG_merged_domains/per_domain/DEG_merged_domain_3_Tumor Core.csv
-#         output/R/20_cell_cell_colocalization/CD8T_C{0-3}/focal_vs_random_per_sample.csv
+#         output/R/20_cell_cell_colocalization/CD8T_C{1-4}/focal_vs_random_per_sample.csv
 #         output/R/11_spatial_dirichlet/{domain_proportions_per_sample,dirichlet_DKOvsWT_domains}.csv
 #         output/R/15_tumor_trajectory_working/CD8pos_T/trajectory_heatmap_data_pseudobulk_nb.rds
 #         output/R/DKO_banksy_merged.rds (CD8+ T expression, AuxK)
@@ -502,12 +502,11 @@ dirichlet_table <- function(pct, stat, group_name) {
 }
 
 # ==============================================================================
-# 7. Figures AuxG1-AuxG4 — per-sample colocalization of CD8+ T C0-C3 with tumor,
+# 7. Figures AuxG1-AuxG4 — per-sample colocalization of CD8+ T C1-C4 with tumor,
 #    one panel per subtype
 # ==============================================================================
-# CD8+ T clusters: figure label (as Figure 7, CD8_FIG_LABEL in part 1) = 03_01 res
-# 0.5 cluster, in panel order
-FSD_SUBTYPES  <- c(C1 = "3", C2 = "2", C3 = "1", C4 = "0")
+# CD8+ T clusters: figure label = 03_01 res 0.5 cluster, in panel order
+FSD_SUBTYPES  <- c(C1 = "1", C2 = "2", C3 = "3", C4 = "4")
 FSD_TARGET    <- "Tumor"                         # 20_01 target group
 FSD_PANELS    <- data.frame(panel = paste0("AuxG", seq_along(FSD_SUBTYPES)), subtype = unname(FSD_SUBTYPES),
                             label = names(FSD_SUBTYPES))
@@ -522,7 +521,6 @@ sd_df <- sd_df[sd_df$target == FSD_TARGET, ]
 sd_df$panel     <- FSD_PANELS$panel[match(sub("^CD8T_C", "", sd_df$subtype), FSD_PANELS$subtype)]
 sd_df$sample    <- factor(sd_df$sample, levels = names(SAMPLE_COLORS))
 sd_df$condition <- factor(sd_df$condition, levels = c(REFERENCE_CONDITION, TEST_CONDITION))
-sd_df$subtype_0301 <- sub("^CD8T_C", "CD8+ T C", sd_df$subtype)
 sd_df$subtype   <- factor(paste("CD8+ T", names(FSD_SUBTYPES)[match(sub("^CD8T_C", "", sd_df$subtype),
                                                                     FSD_SUBTYPES)]),
                           levels = paste("CD8+ T", names(FSD_SUBTYPES)))
@@ -571,7 +569,6 @@ cat(sprintf("Figures AuxG1-AuxG%d: %.1f x %.1f in each, saved to %s\n", nrow(FSD
 # Table AuxG: per-sample statistics behind Figures AuxG1-AuxG4, in panel order
 t_sd <- data.frame(panel                   = sd_df$panel,
                    subtype                 = sd_df$subtype,          # figure label
-                   subtype_0301            = sd_df$subtype_0301,     # 03_01 res 0.5 cluster
                    target                  = sd_df$target,
                    sample                  = sd_df$sample,
                    condition               = sd_df$condition,

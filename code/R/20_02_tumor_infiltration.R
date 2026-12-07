@@ -50,7 +50,7 @@ TUMOR_CORE_CSV  <- file.path(PROJECT_DIR, "output", "R", "19_tumor_core_domain",
 TCELL_ASSIGN_CSV <- file.path(PROJECT_DIR, "output", "R", "03_t_cell_clusters",
                               "tcell_cluster_assignments.csv")                  # from 03_01
 TCELL_CLUSTER_COL <- "tcell_clust_res.0.5"
-GROUP_CLUSTERS    <- c("2", "1")      # subtypes analysed (plus all CD8+ T)
+GROUP_CLUSTERS    <- c("2", "3")      # subtypes analysed (plus all CD8+ T); 3 = res 0.5 cluster 1 before 03_01 renumbered
 TUMOR_REGION_THRESHOLD   <- 0.5
 TUMOR_REGION_SENSITIVITY <- c(0.2, 0.75)
 BAND        <- 100     # um, border band on each side of the tumor edge

@@ -180,6 +180,7 @@ t_a <- data.frame(category = dot_a$category, gene = dot_a$gene, celltype = as.ch
                   mean_expr_normalized = dot_a$avg.exp, pct_expressing = dot_a$pct.exp,
                   scaled_mean_expr = dot_a$expr_scaled)
 t_a <- t_a[order(match(t_a$gene, fsm_genes), match(t_a$celltype, MAC_TYPES)), ]
+t_a$celltype <- unname(MAC_DISPLAY[t_a$celltype])   # display names, as in the figure
 write.csv(t_a, file.path(TAB_DIR, "Table_s_dc_a_marker_dotplot.csv"), row.names = FALSE)
 
 # ==============================================================================
@@ -369,7 +370,8 @@ cat(sprintf("Figure S-dc c: %.2f x %.2f in, maps %.2f in\n", PAGE_WIDTH, FSM_C_H
 # (µm, centred on each tissue's bounding box; window +/- plot_half_span_um)
 t_c <- cells[cells$celltype %in% c(MAC_TYPES, "Tumor"), ]
 t_c <- data.frame(cell_id = rownames(t_c), sample = t_c$sample, condition = t_c$condition,
-                  cell_type = t_c$celltype, x_um = round(t_c$x, 2), y_um = round(t_c$y, 2),
+                  cell_type = ifelse(t_c$celltype %in% MAC_TYPES, MAC_DISPLAY[t_c$celltype], t_c$celltype),
+                  x_um = round(t_c$x, 2), y_um = round(t_c$y, 2),
                   plot_half_span_um = round(half_span, 2))
 t_c <- t_c[order(match(t_c$sample, FSM_C_SAMPLES), t_c$cell_type), ]
 data.table::fwrite(t_c, file.path(TAB_DIR, "Table_s_dc_c_spatial_cells.csv"))

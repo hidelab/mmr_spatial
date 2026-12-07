@@ -132,7 +132,7 @@ if (DC_GROUPING == "combined") {
 #   display     name in plots and tables
 # CD8+ T subtype groups: every 03_01 cluster at TCELL_CLUSTER_COL except
 # EXCLUDE_SUBTYPES (excluded subtypes stay in the CD8T_QC same_kind pool)
-EXCLUDE_SUBTYPES <- character(0)   # e.g. "CD8T_C0"
+EXCLUDE_SUBTYPES <- character(0)   # e.g. "CD8T_C4"
 CD8T_SUBTYPES <- setdiff(paste0("CD8T_C", sort(unique(read.csv(TCELL_ASSIGN_CSV)[[TCELL_CLUSTER_COL]]))),
                          EXCLUDE_SUBTYPES)
 GROUPS <- c(
@@ -166,10 +166,13 @@ GROUPS <- c(
 # family, so adding pairs to one family leaves the others unchanged.
 PAIRS <- tibble::tribble(
   ~focal,              ~target,             ~family,
-  "CD8T_C0",           "Tumor",             "CD8T_subtypes",
-  "CD8T_C1",           "Tumor",             "CD8T_subtypes",
-  "CD8T_C2",           "Tumor",             "CD8T_subtypes",
+  # CD8+ T subtypes C4..C1 in this order: random draws are taken per focal group
+  # in PAIRS order, and this is the order of the runs before 03_01 renumbered
+  # its clusters (old 0..3 = new 4..1), so the results are unchanged
+  "CD8T_C4",           "Tumor",             "CD8T_subtypes",
   "CD8T_C3",           "Tumor",             "CD8T_subtypes",
+  "CD8T_C2",           "Tumor",             "CD8T_subtypes",
+  "CD8T_C1",           "Tumor",             "CD8T_subtypes",
   "Cxcl16_macrophage", "Tumor",             "myeloid",
   "Arg1_macrophage",   "Tumor",             "myeloid",
   "Mrc1_macrophage",   "Tumor",             "myeloid",
@@ -785,12 +788,12 @@ for (f in FOCAL_GROUPS) {
 
 # =============================================================================
 # 6. Spatial maps of the focus sample (black background): all cells, CD8+ T C2,
-#    CD8+ T C1, tumor, and an overlay of the three populations. Points are
+#    CD8+ T C3, tumor, and an overlay of the three populations. Points are
 #    rasterized (scattermore) so the PDF stays small.
 # =============================================================================
-MAP_POPS   <- c("CD8+ T C2" = "CD8T_C2", "CD8+ T C1" = "CD8T_C1", "Tumor" = TUMOR_TYPE)
-MAP_COLORS <- c("CD8+ T C2" = "#00E5FF", "CD8+ T C1" = "#FFD600", "Tumor" = "#FF3B30")
-MAP_PTSIZE <- c("CD8+ T C2" = 2.2, "CD8+ T C1" = 2.2, "Tumor" = 1.2)   # scattermore point size (pixels)
+MAP_POPS   <- c("CD8+ T C2" = "CD8T_C2", "CD8+ T C3" = "CD8T_C3", "Tumor" = TUMOR_TYPE)
+MAP_COLORS <- c("CD8+ T C2" = "#00E5FF", "CD8+ T C3" = "#FFD600", "Tumor" = "#FF3B30")
+MAP_PTSIZE <- c("CD8+ T C2" = 2.2, "CD8+ T C3" = 2.2, "Tumor" = 1.2)   # scattermore point size (pixels)
 MAP_DPI    <- 300   # raster resolution = output resolution, so points are not thinned by downscaling
 MAP_SCALEBAR_UM <- 500
 
@@ -841,7 +844,7 @@ map_panel <- function(title, pops, width_in, bg_colour = "grey30", scale_bar = F
 map_w <- 7.2   # figure width (in); small panels are 1/4 of it, the overlay 1/2
 p_map <- wrap_plots(A = map_panel("All cells", character(0), map_w / 4, bg_colour = "grey60", scale_bar = TRUE),
                     B = map_panel("CD8+ T C2", "CD8+ T C2", map_w / 4),
-                    C = map_panel("CD8+ T C1", "CD8+ T C1", map_w / 4),
+                    C = map_panel("CD8+ T C3", "CD8+ T C3", map_w / 4),
                     D = map_panel("Tumor", "Tumor", map_w / 4),
                     E = map_panel("Overlay", names(MAP_POPS), map_w / 2, scale_bar = TRUE, legend = TRUE),
                     design = "ABEE\nCDEE") +
